@@ -1,4 +1,4 @@
-
+ 
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -77,7 +77,7 @@ input[type="checkbox"]{width:auto;accent-color:var(--gold)}
 .manual-booking-form{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
 .manual-booking-form h3{color:var(--gold);margin-top:0}
 .manual-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#4b3d20;color:#ffdc83;font-size:12px;font-weight:bold;margin:5px 0}
-
+ 
 /* شبكة ساعات الحجز اليدوي */
 .manual-hours-area{margin-top:18px}
 .manual-hours-title{color:var(--gold);font-weight:bold;margin-bottom:12px}
@@ -125,7 +125,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
 </style>
 </head>
 <body>
-
+ 
 <div class="login-screen" id="loginScreen">
   <div class="login-card">
     <div class="logo">EC</div>
@@ -137,7 +137,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <div id="loginMessage"></div>
   </div>
 </div>
-
+ 
 <div class="app hidden" id="app">
   <aside class="sidebar" id="sidebar">
     <div class="brand"><strong>EL CLASICO</strong><small>لوحة إدارة الملعب</small></div>
@@ -152,13 +152,13 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <button class="nav-btn" data-page="matches"><span>⚽</span> جدول المباريات</button>
     <div class="sidebar-bottom"><button class="nav-btn logout-btn" id="logoutBtn">⇦ تسجيل الخروج</button></div>
   </aside>
-
+ 
   <main class="main">
     <header class="topbar">
       <div><h1 id="pageTitle">الرئيسية</h1><p>مرحباً بك في مركز إدارة ملعب الكلاسيكو</p></div>
       <button class="btn mobile-menu" id="menuBtn">☰ القائمة</button>
     </header>
-
+ 
     <section class="page active" id="page-home">
       <div class="panel">
         <h2>مرحباً بك في لوحة الإدارة</h2>
@@ -175,12 +175,12 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
         <div id="homeRecent"></div>
       </div>
     </section>
-
+ 
     <section class="page" id="page-bookings">
       <div class="panel">
         <div class="section-heading"><h2>إدارة الحجوزات</h2><button class="btn gray" id="refreshBookings">تحديث</button></div>
         <div class="field"><label>اختر يوم وصول الطلبات</label><select id="daySelect"></select></div>
-
+ 
         <div class="manual-booking-form">
           <h3>إضافة حجز يدوي</h3>
           <p class="panel-subtitle">الحجز اليدوي يتم تأكيده مباشرة بعد التحقق من توافر الموعد.</p>
@@ -199,9 +199,9 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
               </select>
             </div>
           </div>
-
+ 
           <div class="manual-hours-area">
-            <div class="manual-hours-title">اختر ساعة بداية الحجز</div>
+            <div class="manual-hours-title">اختر ساعة أو ساعات متتالية للحجز</div>
             <div class="manual-hours-legend">
               <span class="manual-legend-item"><i class="manual-legend-dot available"></i> متاح</span>
               <span class="manual-legend-item"><i class="manual-legend-dot pending"></i> تحت المراجعة</span>
@@ -210,20 +210,28 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
             <div id="manualHoursGrid" class="manual-hours-grid">
               <div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>
             </div>
-            <p class="manual-hours-help" id="manualHoursHelp">اختر التاريخ أولاً، ثم اضغط على ساعة متاحة لتحديد بداية الحجز.</p>
+            <p class="manual-hours-help" id="manualHoursHelp">اختر التاريخ أولاً، ثم اضغط على ساعة متاحة. يمكنك اختيار حتى 3 ساعات متتالية.</p>
           </div>
-
+ 
+          <div class="repeat-box" style="margin-top:18px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#182733">
+            <label class="check-line" style="margin-top:0"><input type="checkbox" id="manualRepeatEnabled"> تكرار الحجز أسبوعيًا خلال شهر محدد</label>
+            <p class="panel-subtitle">سيتم إنشاء حجز مؤكد في كل يوم من أيام الأسبوع المختار داخل الشهر المحدد.</p>
+            <div class="grid" style="margin-top:12px">
+              <div class="field"><label>يوم الأسبوع</label><select id="manualRepeatWeekday"><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option><option value="6">السبت</option></select></div>
+              <div class="field"><label>الشهر والسنة</label><input id="manualRepeatMonth" type="month"></div>
+            </div>
+          </div>
           <div class="actions"><button class="btn gold" id="addManualBooking">إضافة وتأكيد الحجز</button></div>
         </div>
         <div id="bookingsArea">جاري تحميل الحجوزات...</div>
       </div>
     </section>
-
+ 
     <section class="page" id="page-statistics">
       <div class="panel"><h2>الإحصائيات الأسبوعية</h2><div class="field"><label>اختر الأسبوع</label><select id="weekSelect"></select></div><div id="weeklyStats" class="muted">جاري التحميل...</div></div>
       <div class="panel"><h2>الإحصائيات الشهرية</h2><div class="field"><label>اختر الشهر</label><select id="monthSelect"></select></div><div id="monthlyStats" class="muted">جاري التحميل...</div></div>
     </section>
-
+ 
     <section class="page" id="page-settings">
       <div class="panel">
         <h2>إعدادات الملعب</h2>
@@ -241,7 +249,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
         <div class="actions"><button class="btn gold" id="saveSettings">حفظ الإعدادات</button><button class="btn gray" id="reloadSettings">إعادة تحميل القيم</button></div>
       </div>
     </section>
-
+ 
     <section class="page" id="page-sections">
       <div class="panel">
         <h2>إضافة قسم جديد</h2>
@@ -259,7 +267,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
       </div>
       <div class="panel"><h2>الأقسام الحالية</h2><div id="sectionsList">جاري التحميل...</div></div>
     </section>
-
+ 
     <section class="page" id="page-tournaments">
       <div class="panel">
         <h2>إضافة دورة أو بطولة</h2><div id="tournamentMessage"></div><input type="hidden" id="tournamentId">
@@ -276,7 +284,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
       </div>
       <div class="panel"><h2>الدورات المسجلة</h2><div id="tournamentsList">جاري التحميل...</div></div>
     </section>
-
+ 
     <section class="page" id="page-matches">
       <div class="panel">
         <h2>إضافة مباراة</h2><div id="matchMessage"></div><input type="hidden" id="matchId">
@@ -297,14 +305,14 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     </section>
   </main>
 </div>
-
+ 
 <script type="module">
 import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm";
-
+ 
 const SUPABASE_URL="https://rqcvjbpxntwqhoftupat.supabase.co";
 const SUPABASE_KEY="sb_publishable_ynKIqc436PsqVFt620RgMw_b35h5KO0";
 const supabase=createClient(SUPABASE_URL,SUPABASE_KEY);
-
+ 
 let allBookings=[];
 let selectedDay="";
 let weeklyHistory=[];
@@ -312,10 +320,10 @@ let monthlyHistory=[];
 let selectedWeek="";
 let selectedMonth="";
 let tournamentsCache=[];
-let selectedManualHour=null;
+let selectedManualHours=[];
 let manualHoursDate="";
 const $=id=>document.getElementById(id);
-
+ 
 function setupEgyptianHourSelects(){
   const formatSettingsHour=hour=>{
     if(hour===0)return "12:00 صباحًا";
@@ -332,7 +340,7 @@ function setupEgyptianHourSelects(){
   });
 }
 setupEgyptianHourSelects();
-
+ 
 function setupManualBookingHours(){
   $("manualStartHour").innerHTML=Array.from({length:24},(_,hour)=>
     `<option value="${hour}">${formatHour(hour)}</option>`
@@ -340,7 +348,9 @@ function setupManualBookingHours(){
   $("manualDate").min=getEgyptDateKey();
 }
 setupManualBookingHours();
-
+const repeatMonth=$('manualRepeatMonth');
+if(repeatMonth)repeatMonth.value=getEgyptDateKey().slice(0,7);
+ 
 function msg(id,text,type="success"){
   const area=$(id);
   if(!area)return;
@@ -389,7 +399,7 @@ function statusText(status){
   return ({pending:"تحت المراجعة",confirmed:"مؤكد - محجوز",rejected:"مرفوض"})[String(status).toLowerCase()]||status||"غير معروف";
 }
 function statusClass(status){return String(status).toLowerCase()}
-
+ 
 /* التنقل */
 const pageNames={home:"الرئيسية",bookings:"إدارة الحجوزات",statistics:"الإحصائيات",settings:"إعدادات الملعب",sections:"أقسام الموقع",tournaments:"الدورات والبطولات",matches:"جدول المباريات"};
 window.navigate=function(page){
@@ -406,7 +416,7 @@ window.navigate=function(page){
 };
 document.querySelectorAll(".nav-btn[data-page]").forEach(button=>button.addEventListener("click",()=>navigate(button.dataset.page)));
 $("menuBtn").addEventListener("click",()=>$("sidebar").classList.toggle("open"));
-
+ 
 /* الدخول */
 $("loginBtn").addEventListener("click",login);
 $("password").addEventListener("keydown",e=>{if(e.key==="Enter")login()});
@@ -429,221 +439,186 @@ async function startDashboard(){
     if(getEgyptDateKey()!==today){await loadBookings();await loadStatistics()}
   },60000);
 }
-
+ 
 /* الحجوزات */
 $("refreshBookings").addEventListener("click",async()=>{await loadBookings();await loadStatistics()});
 $("daySelect").addEventListener("change",e=>{selectedDay=e.target.value;renderBookings()});
 $("addManualBooking").addEventListener("click",addManualBooking);
-
+ 
 /* تحديث شبكة الساعات عند اختيار التاريخ */
-$("manualDate").addEventListener("change",()=>{
-  selectedManualHour=null;
-  manualHoursDate=$("manualDate").value;
-  $("manualStartHour").value="";
+$('manualDate').addEventListener('change',()=>{
+  selectedManualHours=[];
+  manualHoursDate=$('manualDate').value;
+  $('manualStartHour').value='';
   refreshManualHourGrid();
   updateManualDurationOptions();
 });
-$("manualDuration").addEventListener("change",()=>{
-  if(selectedManualHour!==null&&!isManualDurationAvailable(selectedManualHour,Number($("manualDuration").value))){
-    msg("manualBookingMessage","المدة المختارة تتعارض مع موعد محجوز. اختر مدة أخرى.","error");
-    updateManualDurationOptions();
+$('manualDuration').addEventListener('change',()=>{
+  if(!selectedManualHours.length){renderManualHourGrid();return;}
+  const start=selectedManualHours[0],duration=Number($('manualDuration').value);
+  if(!isManualDurationAvailable(start,duration)){
+    msg('manualBookingMessage','المدة المختارة تتعارض مع موعد محجوز. اختر مدة أخرى.','error');
+    $('manualDuration').value=String(selectedManualHours.length);
+  }else{
+    selectedManualHours=Array.from({length:duration},(_,i)=>(start+i)%24);
+    syncManualSelection();
   }
   renderManualHourGrid();
 });
-
-/*
-  إنشاء خريطة حالة الساعات:
-  confirmed = محجوز
-  pending = تحت المراجعة
-  rejected = لا يمنع الحجز
-  يتم احتساب الساعات التي تعبر إلى اليوم التالي.
-*/
+ 
 function getManualHourStatuses(dateKey){
-  const statuses=Array(24).fill("available");
-
+  const statuses=Array(24).fill('available');
   allBookings.forEach(booking=>{
-    const status=String(booking.status||"").toLowerCase();
-    if(status!=="confirmed"&&status!=="pending")return;
-
-    const start=Number(booking.start_hour);
-    const duration=Math.max(1,Number(booking.duration)||1);
-    if(!Number.isFinite(start)||start<0||start>23)return;
-
+    const status=String(booking.status||'').toLowerCase();
+    if(status!=='confirmed'&&status!=='pending')return;
+    const start=Number(booking.start_hour),duration=Math.max(1,Number(booking.duration)||1);
+    if(!Number.isFinite(start)||start<0||start>23||!booking.booking_date)return;
     for(let i=0;i<duration;i++){
-      const absoluteHour=start+i;
-      const dayOffset=Math.floor(absoluteHour/24);
-      const hour=absoluteHour%24;
-      const occupiedDate=addDays(booking.booking_date,dayOffset);
+      const absolute=start+i,occupiedDate=addDays(booking.booking_date,Math.floor(absolute/24)),hour=absolute%24;
       if(occupiedDate!==dateKey)continue;
-
-      // الحجز المؤكد له أولوية اللون الأحمر على المراجعة.
-      if(status==="confirmed")statuses[hour]="booked";
-      else if(statuses[hour]!=="booked")statuses[hour]="pending";
+      if(status==='confirmed')statuses[hour]='booked';
+      else if(statuses[hour]!=='booked')statuses[hour]='pending';
     }
   });
   return statuses;
 }
-
+ 
 async function refreshManualHourGrid(){
-  const dateKey=$("manualDate").value;
-  manualHoursDate=dateKey;
-  selectedManualHour=null;
+  const dateKey=$('manualDate').value;
+  if(manualHoursDate!==dateKey){selectedManualHours=[];manualHoursDate=dateKey;}
   if(!dateKey){
-    $("manualHoursGrid").innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
-    $("manualHoursHelp").textContent="اختر التاريخ أولاً، ثم اضغط على ساعة متاحة لتحديد بداية الحجز.";
-    updateManualDurationOptions();
-    return;
+    $('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
+    $('manualHoursHelp').textContent='اختر التاريخ أولاً، ثم اضغط على ساعة متاحة.';
+    $('manualStartHour').value='';updateManualDurationOptions();return;
   }
-  $("manualHoursGrid").innerHTML='<div class="empty" style="grid-column:1/-1">جاري تحديث الساعات...</div>';
+  $('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">جاري تحديث الساعات...</div>';
   await loadBookingsForManualGrid();
-  renderManualHourGrid();
-  updateManualDurationOptions();
+  // احتفظ بالتحديد إذا ظل متاحًا بعد تحديث البيانات.
+  if(selectedManualHours.length&&!isManualDurationAvailable(selectedManualHours[0],selectedManualHours.length))selectedManualHours=[];
+  syncManualSelection();renderManualHourGrid();updateManualDurationOptions();
 }
-
+ 
 async function loadBookingsForManualGrid(){
-  // الحجوزات محملة بالفعل في allBookings بواسطة loadBookings().
-  // نعيد استخدام البيانات الحالية لتجنب استعلام إضافي.
-  if(!allBookings.length){
-    const {data,error}=await supabase.from("bookings").select("*");
-    if(!error)allBookings=data||[];
-  }
+  if(!allBookings.length){const {data,error}=await supabase.from('bookings').select('*');if(!error)allBookings=data||[];}
 }
-
-function isManualDurationAvailable(startHour,duration){
-  const dateKey=$("manualDate").value;
-  if(!dateKey||startHour===null||startHour===undefined)return false;
-  const statuses=getManualHourStatuses(dateKey);
-  for(let i=0;i<duration;i++){
-    const absoluteHour=Number(startHour)+i;
-    const dayOffset=Math.floor(absoluteHour/24);
-    const hour=absoluteHour%24;
-    const checkDate=addDays(dateKey,dayOffset);
-    let state;
-    if(dayOffset===0)state=statuses[hour];
-    else state=getManualHourStatuses(checkDate)[hour];
-    if(state!=="available")return false;
+ 
+function isManualDurationAvailable(startHour,duration,dateKey=$('manualDate').value){
+  if(!dateKey||startHour===null||startHour===undefined||![1,2,3].includes(Number(duration)))return false;
+  for(let i=0;i<Number(duration);i++){
+    const absolute=Number(startHour)+i,checkDate=addDays(dateKey,Math.floor(absolute/24)),hour=absolute%24;
+    if(getManualHourStatuses(checkDate)[hour]!=='available')return false;
   }
   return true;
 }
-
+ 
+function syncManualSelection(){
+  if(selectedManualHours.length){
+    $('manualStartHour').value=String(selectedManualHours[0]);
+    $('manualDuration').value=String(selectedManualHours.length);
+  }else $('manualStartHour').value='';
+}
+ 
 function updateManualDurationOptions(){
-  const select=$("manualDuration");
-  const startHour=selectedManualHour;
-  const currentValue=select.value;
-
-  // قبل اختيار ساعة البداية، اترك كل المدد متاحة.
-  if(startHour===null){
-    Array.from(select.options).forEach(option=>option.disabled=false);
-    return;
-  }
-
-  let firstAvailable=null;
-  Array.from(select.options).forEach(option=>{
-    const duration=Number(option.value);
-    const available=isManualDurationAvailable(startHour,duration);
-    option.disabled=!available;
-    if(available&&firstAvailable===null)firstAvailable=option.value;
-  });
-
-  if(select.selectedOptions[0]?.disabled){
-    if(firstAvailable!==null)select.value=firstAvailable;
-  }
+  const select=$('manualDuration'),start=selectedManualHours.length?selectedManualHours[0]:null;
+  Array.from(select.options).forEach(option=>{option.disabled=start!==null&&!isManualDurationAvailable(start,Number(option.value));});
 }
-
+ 
+function toggleManualHour(hour){
+  const current=[...selectedManualHours];
+  if(!current.length){selectedManualHours=[hour];}
+  else if(current.includes(hour)){
+    const index=current.indexOf(hour);
+    if(current.length===1)selectedManualHours=[];
+    else if(index===0||index===current.length-1)selectedManualHours=current.filter((_,i)=>i!==index);
+    else {msg('manualBookingMessage','لا يمكن إزالة ساعة من منتصف الاختيار لأنها ستترك فجوة.','error');return;}
+  }else if(current.length===1){
+    const first=current[0];
+    if(hour===(first+1)%24)selectedManualHours=[first,hour];
+    else if(hour===(first+23)%24)selectedManualHours=[hour,first];
+    else {msg('manualBookingMessage','اختر ساعة مجاورة للساعة المحددة.','error');return;}
+  }else if(current.length===2){
+    const first=current[0],last=current[1];
+    if(hour===(last+1)%24)selectedManualHours=[first,last,hour];
+    else if(hour===(first+23)%24)selectedManualHours=[hour,first,last];
+    else {msg('manualBookingMessage','يمكنك إضافة ساعة مجاورة من أحد الطرفين فقط.','error');return;}
+  }else {msg('manualBookingMessage','الحد الأقصى 3 ساعات متتالية.','error');return;}
+  const start=selectedManualHours[0];
+  if(selectedManualHours.length&&!isManualDurationAvailable(start,selectedManualHours.length)){
+    selectedManualHours=current;msg('manualBookingMessage','إحدى الساعات المختارة غير متاحة.','error');return;
+  }
+  syncManualSelection();updateManualDurationOptions();
+  $('manualHoursHelp').textContent=selectedManualHours.length?`تم اختيار ${selectedManualHours.length} ساعة متتالية بداية من ${formatHour(start)}.${start+selectedManualHours.length>24?' المدة تمتد إلى اليوم التالي.':''}`:'لم يتم اختيار ساعات بعد.';
+  $('manualBookingMessage').innerHTML='';renderManualHourGrid();
+}
+ 
 function renderManualHourGrid(){
-  const dateKey=$("manualDate").value;
-  if(!dateKey){
-    $("manualHoursGrid").innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
-    return;
-  }
-
+  const dateKey=$('manualDate').value;
+  if(!dateKey){$('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';return;}
   const statuses=getManualHourStatuses(dateKey);
-  $("manualHoursGrid").innerHTML=Array.from({length:24},(_,hour)=>{
-    const state=statuses[hour];
-    const selected=selectedManualHour===hour;
-    const disabled=state!=="available";
-    const stateClass=selected?"selected":state;
-    let title="متاح";
-    if(state==="pending")title="تحت المراجعة";
-    if(state==="booked")title="محجوز";
-    return `<button type="button" class="manual-hour ${stateClass}" data-hour="${hour}" ${disabled?"disabled":""} title="${title}">${formatHour(hour)}</button>`;
-  }).join("");
-
-  $("manualHoursGrid").querySelectorAll(".manual-hour.available").forEach(button=>{
-    button.addEventListener("click",()=>{
-      selectedManualHour=Number(button.dataset.hour);
-      $("manualStartHour").value=String(selectedManualHour);
-      updateManualDurationOptions();
-      renderManualHourGrid();
-      const duration=Number($("manualDuration").value);
-      if(isManualDurationAvailable(selectedManualHour,duration)){
-        $("manualHoursHelp").textContent=`تم اختيار الساعة ${formatHour(selectedManualHour)} كبداية للحجز.`;
-      }else{
-        $("manualHoursHelp").textContent="اختر مدة متاحة لهذا الموعد.";
-      }
-      $("manualBookingMessage").innerHTML="";
-    });
-  });
+  $('manualHoursGrid').innerHTML=Array.from({length:24},(_,hour)=>{
+    const state=statuses[hour],selected=selectedManualHours.includes(hour),disabled=state!=='available';
+    let title='متاح';if(state==='pending')title='تحت المراجعة';if(state==='booked')title='محجوز';
+    return `<button type="button" class="manual-hour ${selected?'selected':state}" data-hour="${hour}" ${disabled?'disabled':''} title="${title}">${formatHour(hour)}${selected?' ✓':''}</button>`;
+  }).join('');
+  $('manualHoursGrid').querySelectorAll('.manual-hour:not(:disabled)').forEach(button=>button.addEventListener('click',()=>toggleManualHour(Number(button.dataset.hour))));
 }
-
-async function addManualBooking(){
-  const customer_name=$("manualCustomerName").value.trim();
-  const phone=$("manualPhone").value.trim();
-  const booking_date=$("manualDate").value;
-  const start_hour=selectedManualHour;
-  const duration=Number($("manualDuration").value);
-
-  if(customer_name.length<2){msg("manualBookingMessage","اكتب اسم العميل بشكل صحيح.","error");return}
-  if(phone.length<7||phone.length>20){msg("manualBookingMessage","اكتب رقم هاتف صحيحًا.","error");return}
-  if(!booking_date){msg("manualBookingMessage","اختر تاريخ الحجز.","error");return}
-  if(booking_date<getEgyptDateKey()){msg("manualBookingMessage","لا يمكن إضافة حجز في تاريخ سابق.","error");return}
-  if(start_hour===null||start_hour===undefined){msg("manualBookingMessage","اختر ساعة بداية الحجز من شبكة الساعات.","error");return}
-  if(![1,2,3].includes(duration)){msg("manualBookingMessage","مدة الحجز غير صحيحة.","error");return}
-
-  // تحقق محلي قبل إرسال الحجز إلى الخادم.
-  if(!isManualDurationAvailable(start_hour,duration)){
-    msg("manualBookingMessage","هذا الموعد أو مدة الحجز يتعارضان مع حجز آخر. اختر موعدًا أو مدة مختلفة.","error");
-    await refreshManualHourGrid();
-    return;
-  }
-
-  const button=$("addManualBooking");
-  button.disabled=true;button.textContent="جاري إضافة الحجز...";
-  msg("manualBookingMessage","جاري التحقق من الموعد وإضافة الحجز...");
-
-  try{
-    const {data,error}=await supabase.functions.invoke("hyper-endpoint",{
-      body:{action:"manual_booking",customer_name,phone,booking_date,start_hour,duration}
-    });
-
-    if(error){
-      let message="تعذر إضافة الحجز اليدوي.";
-      if(data?.error)message=data.error;
-      else if(error.message)message=error.message;
-      throw new Error(message);
+ 
+function getWeeklyDates(monthValue,weekday){
+  if(!/^\d{4}-\d{2}$/.test(monthValue||''))return [];
+  const [year,month]=monthValue.split('-').map(Number),daysInMonth=new Date(Date.UTC(year,month,0)).getUTCDate(),today=getEgyptDateKey(),dates=[];
+  for(let day=1;day<=daysInMonth;day++){
+    const date=new Date(Date.UTC(year,month-1,day));
+    if(date.getUTCDay()===Number(weekday)){
+      const key=dateKeyFromObject(date);if(key>=today)dates.push(key);
     }
-    if(data?.error)throw new Error(data.error);
-
-    $("manualCustomerName").value="";
-    $("manualPhone").value="";
-    $("manualDate").value="";
-    $("manualStartHour").value="";
-    $("manualDuration").value="1";
-    selectedManualHour=null;
-    manualHoursDate="";
-    $("manualHoursGrid").innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
-    $("manualHoursHelp").textContent="اختر التاريخ أولاً، ثم اضغط على ساعة متاحة لتحديد بداية الحجز.";
-
-    msg("manualBookingMessage",`تم تأكيد الحجز بنجاح. السعر: ${Number(data.booking?.price??0)} جنيه.`,"success");
-    await loadBookings();
-    await loadStatistics();
-  }catch(error){
-    msg("manualBookingMessage",error.message||"حدث خطأ أثناء إضافة الحجز.","error");
-  }finally{
-    button.disabled=false;button.textContent="إضافة وتأكيد الحجز";
   }
+  return dates;
 }
-
+ 
+async function addManualBooking(){
+  const customer_name=$('manualCustomerName').value.trim(),phone=$('manualPhone').value.trim(),booking_date=$('manualDate').value;
+  const start_hour=selectedManualHours.length?selectedManualHours[0]:null,duration=selectedManualHours.length;
+  const repeat=$('manualRepeatEnabled').checked;
+  if(customer_name.length<2){msg('manualBookingMessage','اكتب اسم العميل بشكل صحيح.','error');return;}
+  if(phone.length<7||phone.length>20){msg('manualBookingMessage','اكتب رقم هاتف صحيحًا.','error');return;}
+  if(!booking_date){msg('manualBookingMessage','اختر تاريخ الحجز.','error');return;}
+  if(booking_date<getEgyptDateKey()){msg('manualBookingMessage','لا يمكن إضافة حجز في تاريخ سابق.','error');return;}
+  if(start_hour===null||![1,2,3].includes(duration)){
+    msg('manualBookingMessage','اختر ساعة واحدة أو ساعتين أو 3 ساعات متتالية من شبكة الساعات.','error');return;
+  }
+  const dates=repeat?getWeeklyDates($('manualRepeatMonth').value,$('manualRepeatWeekday').value):[booking_date];
+  if(repeat&&!dates.length){msg('manualBookingMessage','لا توجد تواريخ مستقبلية صالحة لهذا اليوم في الشهر المختار.','error');return;}
+  if(!repeat&& !isManualDurationAvailable(start_hour,duration,booking_date)){
+    msg('manualBookingMessage','هذا الموعد أو مدة الحجز يتعارضان مع حجز آخر. اختر موعدًا أو مدة مختلفة.','error');await refreshManualHourGrid();return;
+  }
+  if(repeat){
+    const conflict=dates.find(date=>!isManualDurationAvailable(start_hour,duration,date));
+    if(conflict){msg('manualBookingMessage',`يوجد تعارض في موعد يوم ${formatDate(conflict)}. لم يتم إنشاء أي حجز.`,'error');return;}
+  }
+  const button=$('addManualBooking');button.disabled=true;button.textContent='جاري إضافة الحجز...';
+  let successCount=0,totalPrice=0;
+  try{
+    for(const date of dates){
+      msg('manualBookingMessage',repeat?`جاري إنشاء الحجوزات (${successCount+1} من ${dates.length})...`:'جاري التحقق من الموعد وإضافة الحجز...');
+      const {data,error}=await supabase.functions.invoke('hyper-endpoint',{
+        body:{action:'manual_booking',customer_name,phone,booking_date:date,start_hour,duration}
+      });
+      if(error||data?.error)throw new Error(data?.error||error?.message||'تعذر إضافة الحجز اليدوي.');
+      successCount++;totalPrice+=Number(data?.booking?.price??0);
+    }
+    $('manualCustomerName').value='';$('manualPhone').value='';$('manualDate').value='';$('manualStartHour').value='';$('manualDuration').value='1';
+    selectedManualHours=[];manualHoursDate='';$('manualRepeatEnabled').checked=false;
+    $('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
+    $('manualHoursHelp').textContent='اختر التاريخ أولاً، ثم اضغط على ساعة متاحة. يمكنك اختيار حتى 3 ساعات متتالية.';
+    msg('manualBookingMessage',repeat?`تم تأكيد ${successCount} حجوزات أسبوعية بنجاح.`:`تم تأكيد الحجز بنجاح. السعر: ${totalPrice} جنيه.`,'success');
+    await loadBookings();await loadStatistics();
+  }catch(error){
+    const detail=error?.message||'حدث خطأ أثناء إضافة الحجز.';
+    msg('manualBookingMessage',successCount?`حدث خطأ بعد إنشاء ${successCount} حجز بنجاح. ${detail}`:detail,'error');
+    if(successCount){await loadBookings();await loadStatistics();}
+  }finally{button.disabled=false;button.textContent='إضافة وتأكيد الحجز';}
+}
+ 
 async function loadBookings(){
   $("bookingsArea").textContent="جاري تحميل الحجوزات...";
   const {data,error}=await supabase.from("bookings").select("*").order("created_at",{ascending:true});
@@ -653,7 +628,7 @@ async function loadBookings(){
   renderDayOptions();
   renderBookings();
   updateHomeStats();
-
+ 
   // إذا كان تاريخ الحجز اليدوي مفتوحًا، حدّث ألوان الساعات بعد تحميل الحجوزات.
   if($("manualDate").value){
     renderManualHourGrid();
@@ -696,7 +671,7 @@ window.updateBooking=async function(id,newStatus){
   alert(newStatus==="confirmed"?"تم تأكيد الحجز بنجاح":"تم تحديث حالة الحجز بنجاح");
   await loadBookings();await loadStatistics();
 };
-
+ 
 /* الرئيسية */
 function updateHomeStats(){
   const today=getEgyptDateKey();
@@ -713,7 +688,7 @@ function updateHomeStats(){
     ${b.booking_source==="manual"?'<span class="manual-tag">حجز يدوي من الإدارة</span>':""}</div>
   `).join(""):'<div class="empty">لا توجد حجوزات حتى الآن.</div>';
 }
-
+ 
 /* الإحصائيات */
 $("weekSelect").addEventListener("change",e=>{selectedWeek=e.target.value;loadOneStatistics("weekly",selectedWeek,"weeklyStats")});
 $("monthSelect").addEventListener("change",e=>{selectedMonth=e.target.value;loadOneStatistics("monthly",selectedMonth,"monthlyStats")});
@@ -760,7 +735,7 @@ function renderStatistics(area,s,isCurrent){
   <div class="stat-card stat-wide"><div class="name">إجمالي الإيرادات من الحجوزات المؤكدة</div><div class="value gold-text">${Number(s.confirmed_revenue||0).toLocaleString("en-US")} جنيه</div></div></div>
   <p class="panel-subtitle">${isCurrent?"إحصائيات الفترة الحالية.":"إحصائيات محفوظة للفترة السابقة."} الإيرادات محسوبة بالسعر الكامل قبل خصم العربون.</p>`;
 }
-
+ 
 /* إعدادات الملعب */
 $("reloadSettings").addEventListener("click",loadSettings);
 $("saveSettings").addEventListener("click",saveSettings);
@@ -796,7 +771,7 @@ async function saveSettings(){
   if(error||!data){msg("settingsMessage","تعذر حفظ الإعدادات. راجع صلاحيات الإدارة وحاول مرة أخرى.","error");return}
   msg("settingsMessage","تم حفظ إعدادات الملعب بنجاح.");
 }
-
+ 
 /* أقسام الموقع */
 $("saveSection").addEventListener("click",saveSection);
 $("resetSection").addEventListener("click",resetSection);
@@ -841,7 +816,7 @@ window.deleteSection=async function(id){
   const {error}=await supabase.from("site_sections").delete().eq("id",id);
   if(error)return alert("تعذر حذف القسم.");await loadSections();
 };
-
+ 
 /* الدورات والبطولات */
 $("saveTournament").addEventListener("click",saveTournament);
 $("resetTournament").addEventListener("click",resetTournament);
@@ -889,7 +864,7 @@ window.deleteTournament=async function(id){
   const {error}=await supabase.from("tournaments").delete().eq("id",id);
   if(error)return alert("تعذر حذف الدورة.");await loadTournaments();
 };
-
+ 
 /* المباريات */
 $("saveMatch").addEventListener("click",saveMatch);
 $("resetMatch").addEventListener("click",resetMatch);
@@ -952,7 +927,7 @@ window.deleteMatch=async function(id){
   const {error}=await supabase.from("tournament_matches").delete().eq("id",id);
   if(error)return alert("تعذر حذف المباراة.");await loadMatches();
 };
-
+ 
 /* استعادة الجلسة */
 const {data:sessionData}=await supabase.auth.getSession();
 if(sessionData.session){
