@@ -213,6 +213,10 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
             <p class="manual-hours-help" id="manualHoursHelp">اختر التاريخ أولاً، ثم اضغط على ساعة متاحة. يمكنك اختيار حتى 3 ساعات متتالية.</p>
           </div>
  
+          <div class="field" style="margin-top:14px">
+            <label>المبلغ المدفوع (العربون بالجنيه)</label>
+            <input id="manualPaidAmount" type="number" min="0" step="0.01" value="0" placeholder="اكتب المبلغ الذي استلمته فعليًا">
+          </div>
           <div class="repeat-box" style="margin-top:18px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#182733">
             <label class="check-line" style="margin-top:0"><input type="checkbox" id="manualRepeatEnabled"> تكرار الحجز أسبوعيًا خلال شهر محدد</label>
             <p class="panel-subtitle">سيتم إنشاء حجز مؤكد في كل يوم من أيام الأسبوع المختار داخل الشهر المحدد.</p>
@@ -578,9 +582,11 @@ function getWeeklyDates(monthValue,weekday){
 async function addManualBooking(){
   const customer_name=$('manualCustomerName').value.trim(),phone=$('manualPhone').value.trim(),booking_date=$('manualDate').value;
   const start_hour=selectedManualHours.length?selectedManualHours[0]:null,duration=selectedManualHours.length;
+  const paid_amount=Number($('manualPaidAmount').value||0);
   const repeat=$('manualRepeatEnabled').checked;
   if(customer_name.length<2){msg('manualBookingMessage','اكتب اسم العميل بشكل صحيح.','error');return;}
   if(phone.length<7||phone.length>20){msg('manualBookingMessage','اكتب رقم هاتف صحيحًا.','error');return;}
+  if(!Number.isFinite(paid_amount)||paid_amount<0){msg('manualBookingMessage','اكتب مبلغًا مدفوعًا صحيحًا لا يقل عن صفر.','error');return;}
   if(!booking_date){msg('manualBookingMessage','اختر تاريخ الحجز.','error');return;}
   if(booking_date<getEgyptDateKey()){msg('manualBookingMessage','لا يمكن إضافة حجز في تاريخ سابق.','error');return;}
   if(start_hour===null||![1,2,3].includes(duration)){
@@ -601,12 +607,12 @@ async function addManualBooking(){
     for(const date of dates){
       msg('manualBookingMessage',repeat?`جاري إنشاء الحجوزات (${successCount+1} من ${dates.length})...`:'جاري التحقق من الموعد وإضافة الحجز...');
       const {data,error}=await supabase.functions.invoke('hyper-endpoint',{
-        body:{action:'manual_booking',customer_name,phone,booking_date:date,start_hour,duration}
+        body:{action:'manual_booking',customer_name,phone,booking_date:date,start_hour,duration,paid_amount}
       });
       if(error||data?.error)throw new Error(data?.error||error?.message||'تعذر إضافة الحجز اليدوي.');
       successCount++;totalPrice+=Number(data?.booking?.price??0);
     }
-    $('manualCustomerName').value='';$('manualPhone').value='';$('manualDate').value='';$('manualStartHour').value='';$('manualDuration').value='1';
+    $('manualCustomerName').value='';$('manualPhone').value='';$('manualDate').value='';$('manualStartHour').value='';$('manualDuration').value='1';$('manualPaidAmount').value='0';
     selectedManualHours=[];manualHoursDate='';$('manualRepeatEnabled').checked=false;
     $('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
     $('manualHoursHelp').textContent='اختر التاريخ أولاً، ثم اضغط على ساعة متاحة. يمكنك اختيار حتى 3 ساعات متتالية.';
@@ -653,12 +659,14 @@ function renderBookings(){
     }else if(status==="confirmed"){
       buttons=`<button class="btn small red" onclick="updateBooking(${Number(b.id)},'rejected')">إلغاء الحجز</button>`;
     }
+    buttons+=`<button class="btn small gray" onclick="deleteBooking(${Number(b.id)})">حذف</button>`;
     return `<div class="booking">
       <p class="received">وقت وصول الطلب: ${escapeHTML(formatReceivedTime(b.created_at))}</p>
       ${b.booking_source==="manual"?'<span class="manual-tag">حجز يدوي من الإدارة</span>':""}
       <p>الاسم: ${escapeHTML(b.customer_name)}</p><p>الهاتف: ${escapeHTML(b.phone)}</p>
       <p class="appointment">موعد الحجز: ${escapeHTML(formatAppointmentDate(b.booking_date,b.start_hour))}</p>
       <p>المدة: ${Number(b.duration||1)} ساعة</p><p>السعر: ${Number(b.price)} جنيه</p>
+      ${b.booking_source==="manual"?`<p class="received">المبلغ المدفوع فعليًا: ${Number(b.paid_amount||0).toLocaleString("ar-EG")} جنيه</p>`:""}
       <p class="status ${statusClass(status)}">الحالة: ${escapeHTML(statusText(status))}</p>
       <div class="actions">${buttons}</div></div>`;
   }).join("");
@@ -669,6 +677,19 @@ window.updateBooking=async function(id,newStatus){
   const {error}=await supabase.from("bookings").update({status:newStatus}).eq("id",id);
   if(error){alert("تعذر تحديث حالة الحجز.");return}
   alert(newStatus==="confirmed"?"تم تأكيد الحجز بنجاح":"تم تحديث حالة الحجز بنجاح");
+  await loadBookings();await loadStatistics();
+};
+
+window.deleteBooking=async function(id){
+  if(!confirm("هل أنت متأكد من حذف هذا الحجز نهائيًا؟ لا يمكن التراجع عن الحذف."))return;
+  const {data,error}=await supabase.functions.invoke("hyper-endpoint",{
+    body:{action:"delete_booking",booking_id:id}
+  });
+  if(error||data?.error){
+    alert(data?.error||error?.message||"تعذر حذف الحجز.");
+    return;
+  }
+  alert("تم حذف الحجز نهائيًا.");
   await loadBookings();await loadStatistics();
 };
  
