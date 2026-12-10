@@ -73,6 +73,7 @@ input[type="checkbox"]{width:auto;accent-color:var(--gold)}
 .status{font-weight:bold}
 .status.pending{color:#ffbd59}.status.confirmed{color:#ff8585}.status.rejected{color:#75d69a}
 .day-title{padding:13px;background:#344653;color:var(--gold);border-radius:10px;text-align:center;margin:18px 0 10px}
+.details-day-label{display:block;text-align:center;color:var(--gold);font-size:15px;font-weight:bold;margin:4px 0 9px}.details-day-label .day-short{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:#344653;border:1px solid var(--gold);margin-left:7px}.details-booking{border-right-color:var(--green)}.details-booking .appointment{color:#9ed8ff}
 .section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .manual-booking-form{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
 .manual-booking-form h3{color:var(--gold);margin-top:0}
@@ -144,6 +145,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <div class="nav-title">الرئيسية</div>
     <button class="nav-btn active" data-page="home"><span>⌂</span> الرئيسية</button>
     <button class="nav-btn" data-page="bookings"><span>▣</span> الحجوزات</button>
+    <button class="nav-btn" data-page="bookingDetails"><span>▤</span> تفاصيل الحجوزات</button>
     <button class="nav-btn" data-page="statistics"><span>▤</span> الإحصائيات</button>
     <div class="nav-title">إدارة الموقع</div>
     <button class="nav-btn" data-page="settings"><span>⚙</span> إعدادات الملعب</button>
@@ -214,9 +216,11 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
           </div>
  
           <div class="field" style="margin-top:14px">
-            <label>المبلغ المدفوع (العربون بالجنيه)</label>
-            <input id="manualPaidAmount" type="number" min="0" step="0.01" value="0" placeholder="اكتب المبلغ الذي استلمته فعليًا">
+            <label for="manualPaidAmount">المبلغ المدفوع (العربون) - جنيه</label>
+            <input id="manualPaidAmount" type="number" min="0" step="0.01" value="0" placeholder="اكتب المبلغ الذي دفعه العميل">
+            <small class="muted">يظهر في تفاصيل الحجز فقط ولا يُضاف إلى الإحصائيات أو الإيرادات.</small>
           </div>
+ 
           <div class="repeat-box" style="margin-top:18px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#182733">
             <label class="check-line" style="margin-top:0"><input type="checkbox" id="manualRepeatEnabled"> تكرار الحجز أسبوعيًا خلال شهر محدد</label>
             <p class="panel-subtitle">سيتم إنشاء حجز مؤكد في كل يوم من أيام الأسبوع المختار داخل الشهر المحدد.</p>
@@ -228,6 +232,19 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
           <div class="actions"><button class="btn gold" id="addManualBooking">إضافة وتأكيد الحجز</button></div>
         </div>
         <div id="bookingsArea">جاري تحميل الحجوزات...</div>
+      </div>
+    </section>
+ 
+    <section class="page" id="page-bookingDetails">
+      <div class="panel">
+        <div class="section-heading"><h2>تفاصيل الحجوزات</h2><button class="btn gray" id="refreshBookingDetails">تحديث</button></div>
+        <p class="panel-subtitle">اختر يوم اللعب لعرض الحجوزات المؤكدة التي ستُلعب في هذا اليوم فقط.</p>
+        <div class="field">
+          <label for="detailsDate">اليوم المختار</label>
+          <div id="detailsDayLabel" class="details-day-label">اختر التاريخ</div>
+          <input id="detailsDate" type="date">
+        </div>
+        <div id="bookingDetailsArea"><div class="empty">اختر التاريخ لعرض الحجوزات المؤكدة.</div></div>
       </div>
     </section>
  
@@ -405,7 +422,7 @@ function statusText(status){
 function statusClass(status){return String(status).toLowerCase()}
  
 /* التنقل */
-const pageNames={home:"الرئيسية",bookings:"إدارة الحجوزات",statistics:"الإحصائيات",settings:"إعدادات الملعب",sections:"أقسام الموقع",tournaments:"الدورات والبطولات",matches:"جدول المباريات"};
+const pageNames={home:"الرئيسية",bookings:"إدارة الحجوزات",bookingDetails:"تفاصيل الحجوزات",statistics:"الإحصائيات",settings:"إعدادات الملعب",sections:"أقسام الموقع",tournaments:"الدورات والبطولات",matches:"جدول المباريات"};
 window.navigate=function(page){
   document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
   document.querySelectorAll(".nav-btn[data-page]").forEach(b=>b.classList.remove("active"));
@@ -413,6 +430,7 @@ window.navigate=function(page){
   document.querySelector(`.nav-btn[data-page="${page}"]`)?.classList.add("active");
   $("pageTitle").textContent=pageNames[page]||"لوحة الإدارة";
   $("sidebar").classList.remove("open");
+  if(page==="bookingDetails")renderBookingDetails();
   if(page==="settings")loadSettings();
   if(page==="sections")loadSections();
   if(page==="tournaments")loadTournaments();
@@ -437,6 +455,7 @@ async function login(){
 }
 $("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();location.reload()});
 async function startDashboard(){
+  if(!$("detailsDate").value)$("detailsDate").value=getEgyptDateKey();
   await Promise.all([loadBookings(),loadStatistics()]);updateHomeStats();
   const today=getEgyptDateKey();
   setInterval(async()=>{
@@ -447,6 +466,8 @@ async function startDashboard(){
 /* الحجوزات */
 $("refreshBookings").addEventListener("click",async()=>{await loadBookings();await loadStatistics()});
 $("daySelect").addEventListener("change",e=>{selectedDay=e.target.value;renderBookings()});
+$("detailsDate").addEventListener("change",renderBookingDetails);
+$("refreshBookingDetails").addEventListener("click",async()=>{await loadBookings();renderBookingDetails()});
 $("addManualBooking").addEventListener("click",addManualBooking);
  
 /* تحديث شبكة الساعات عند اختيار التاريخ */
@@ -582,11 +603,11 @@ function getWeeklyDates(monthValue,weekday){
 async function addManualBooking(){
   const customer_name=$('manualCustomerName').value.trim(),phone=$('manualPhone').value.trim(),booking_date=$('manualDate').value;
   const start_hour=selectedManualHours.length?selectedManualHours[0]:null,duration=selectedManualHours.length;
-  const paid_amount=Number($('manualPaidAmount').value||0);
   const repeat=$('manualRepeatEnabled').checked;
+  const paid_amount=Number($('manualPaidAmount').value||0);
+  if(!Number.isFinite(paid_amount)||paid_amount<0){msg('manualBookingMessage','اكتب مبلغًا مدفوعًا صحيحًا لا يقل عن صفر.','error');return;}
   if(customer_name.length<2){msg('manualBookingMessage','اكتب اسم العميل بشكل صحيح.','error');return;}
   if(phone.length<7||phone.length>20){msg('manualBookingMessage','اكتب رقم هاتف صحيحًا.','error');return;}
-  if(!Number.isFinite(paid_amount)||paid_amount<0){msg('manualBookingMessage','اكتب مبلغًا مدفوعًا صحيحًا لا يقل عن صفر.','error');return;}
   if(!booking_date){msg('manualBookingMessage','اختر تاريخ الحجز.','error');return;}
   if(booking_date<getEgyptDateKey()){msg('manualBookingMessage','لا يمكن إضافة حجز في تاريخ سابق.','error');return;}
   if(start_hour===null||![1,2,3].includes(duration)){
@@ -634,6 +655,7 @@ async function loadBookings(){
   renderDayOptions();
   renderBookings();
   updateHomeStats();
+  if($("page-bookingDetails").classList.contains("active"))renderBookingDetails();
  
   // إذا كان تاريخ الحجز اليدوي مفتوحًا، حدّث ألوان الساعات بعد تحميل الحجوزات.
   if($("manualDate").value){
@@ -659,19 +681,49 @@ function renderBookings(){
     }else if(status==="confirmed"){
       buttons=`<button class="btn small red" onclick="updateBooking(${Number(b.id)},'rejected')">إلغاء الحجز</button>`;
     }
-    buttons+=`<button class="btn small gray" onclick="deleteBooking(${Number(b.id)})">حذف</button>`;
+    buttons+=`<button class="btn small red" onclick="deleteBooking(${Number(b.id)})">حذف</button>`;
     return `<div class="booking">
       <p class="received">وقت وصول الطلب: ${escapeHTML(formatReceivedTime(b.created_at))}</p>
       ${b.booking_source==="manual"?'<span class="manual-tag">حجز يدوي من الإدارة</span>':""}
       <p>الاسم: ${escapeHTML(b.customer_name)}</p><p>الهاتف: ${escapeHTML(b.phone)}</p>
       <p class="appointment">موعد الحجز: ${escapeHTML(formatAppointmentDate(b.booking_date,b.start_hour))}</p>
       <p>المدة: ${Number(b.duration||1)} ساعة</p><p>السعر: ${Number(b.price)} جنيه</p>
-      ${b.booking_source==="manual"?`<p class="received">المبلغ المدفوع فعليًا: ${Number(b.paid_amount||0).toLocaleString("ar-EG")} جنيه</p>`:""}
+      ${b.booking_source==="manual"?`<p>المبلغ المدفوع: ${Number(b.paid_amount||0)} جنيه</p>`:""}
       <p class="status ${statusClass(status)}">الحالة: ${escapeHTML(statusText(status))}</p>
       <div class="actions">${buttons}</div></div>`;
   }).join("");
   $("bookingsArea").innerHTML=html;
 }
+function getArabicWeekdayInitial(dateKey){
+  if(!dateKey)return "";
+  const initials=["ح","ن","ث","ر","خ","ج","س"];
+  return initials[dateObject(dateKey).getUTCDay()];
+}
+function renderBookingDetails(){
+  const dateKey=$("detailsDate").value;
+  const label=$("detailsDayLabel"),area=$("bookingDetailsArea");
+  if(!dateKey){label.textContent="اختر التاريخ";area.innerHTML='<div class="empty">اختر التاريخ لعرض الحجوزات المؤكدة.</div>';return;}
+  label.innerHTML=`<span class="day-short">${getArabicWeekdayInitial(dateKey)}</span>${escapeHTML(formatDate(dateKey))}`;
+  const rows=allBookings.filter(b=>String(b.status||"").toLowerCase()==="confirmed"&&b.booking_date===dateKey)
+    .sort((a,b)=>Number(a.start_hour)-Number(b.start_hour));
+  if(!rows.length){area.innerHTML=`<div class="day-title">حجوزات يوم ${escapeHTML(formatDate(dateKey))}</div><div class="empty">لا توجد حجوزات مؤكدة في هذا اليوم.</div>`;return;}
+  area.innerHTML=`<div class="day-title">الحجوزات المؤكدة يوم ${escapeHTML(formatDate(dateKey))} (${rows.length})</div>`+rows.map(b=>`
+    <div class="booking details-booking">
+      ${b.booking_source==="manual"?'<span class="manual-tag">حجز يدوي من الإدارة</span>':""}
+      <p>الاسم: ${escapeHTML(b.customer_name||"غير متوفر")}</p>
+      <p>الهاتف: ${escapeHTML(b.phone||"غير متوفر")}</p>
+      <p class="appointment">موعد اللعب: ${escapeHTML(formatHour(b.start_hour))}</p>
+      <p>المدة: ${Number(b.duration||1)} ساعة</p>
+      <p>السعر: ${Number(b.price||0)} جنيه</p>
+      ${b.booking_source==="manual"?`<p>المبلغ المدفوع: ${Number(b.paid_amount||0)} جنيه</p>`:""}
+      <p class="status confirmed">الحالة: مؤكد - محجوز</p>
+      <div class="actions">
+        <button class="btn small red" onclick="updateBooking(${Number(b.id)},'rejected')">إلغاء الحجز</button>
+        <button class="btn small red" onclick="deleteBooking(${Number(b.id)})">حذف الحجز</button>
+      </div>
+    </div>`).join("");
+}
+ 
 window.updateBooking=async function(id,newStatus){
   if(!confirm(newStatus==="confirmed"?"تأكيد هذا الحجز؟":"هل تريد تغيير حالة الحجز؟"))return;
   const {error}=await supabase.from("bookings").update({status:newStatus}).eq("id",id);
@@ -679,9 +731,8 @@ window.updateBooking=async function(id,newStatus){
   alert(newStatus==="confirmed"?"تم تأكيد الحجز بنجاح":"تم تحديث حالة الحجز بنجاح");
   await loadBookings();await loadStatistics();
 };
-
 window.deleteBooking=async function(id){
-  if(!confirm("هل أنت متأكد من حذف هذا الحجز نهائيًا؟ لا يمكن التراجع عن الحذف."))return;
+  if(!confirm("هل تريد حذف هذا الحجز نهائيًا؟ لا يمكن التراجع عن الحذف."))return;
   const {data,error}=await supabase.functions.invoke("hyper-endpoint",{
     body:{action:"delete_booking",booking_id:id}
   });
