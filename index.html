@@ -278,7 +278,7 @@ footer strong{display:block;color:var(--txt);font-size:14px;margin-top:6px;font-
    <button type="button" class="btn" data-open-sheet>⚽ احجز ملعبك الآن</button>
    <button type="button" class="btn btn-outline" data-open-schedule>شوف المواعيد</button>
   </div>
-  <div class="hero-app" id="appDownload" hidden><a class="btn btn-outline app-btn" href="/elclasico.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 18.5h16"/></svg><span>نزّل التطبيق</span></a></div>
+  <div class="hero-app" id="appDownload" hidden><a class="btn btn-outline app-btn" href="https://raw.githubusercontent.com/Ibrahimata22/el-clasico/main/elclasico.apk" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 18.5h16"/></svg><span>نزّل التطبيق</span></a></div>
  </div>
 </div>
 <div class="ticker" aria-hidden="true"><div class="ticker-in"><span>ملعب مكشّف بالكامل</span><span>متاح 24 ساعة</span><span>حتى 3 ساعات متتالية</span><span>عربون تأكيد الحجز</span><span>تحت إدارة الكابتن هاني فتحي</span></div></div>
@@ -629,7 +629,8 @@ let detailsVisible=true;
 function syncSheetSteps(){const s3=$("sheetStep3"),next=$("toDetails"),s1=$("sheetStep1");if(s1)s1.hidden=!detailsVisible;if(s3)s3.hidden=false;if(next)next.hidden=!(selectedSlots.length&&!detailsVisible);updateRecap();updateSendVisibility();}
 function scrollPanelTo(id){if(!sheetPanel)return;const el=$(id);if(!el)return;sheetPanel.scrollTop=Math.max(0,el.offsetTop-10);}
 function openSheet(mode){if(!sheetEl)return;detailsVisible=(mode!=="schedule");syncSheetSteps();const title=$("sheetTitle");if(title)title.textContent=(mode==="schedule")?"المواعيد المتاحة":"احجز ملعبك الآن";sheetEl.classList.add("open");document.documentElement.style.overflow="hidden";if(sheetPanel)sheetPanel.scrollTop=0;}
-function closeSheet(){if(!sheetEl)return;sheetEl.classList.remove("open");document.documentElement.style.overflow="";}
+function closeSheet(){if(!sheetEl)return;sheetEl.classList.remove("open");document.documentElement.style.overflow="";resetSheetToToday();}
+function resetSheetToToday(){if(!dateInput)return;var f=$("bookingForm");if(f&&typeof f.reset==="function")f.reset();var n=$("customer_name"),ph=$("phone");if(n){n.value="";n.classList.remove("field-error");}if(ph){ph.value="";ph.classList.remove("field-error");}var fm=$("formMessage");if(fm)fm.textContent="";dateInput.value=cairoToday();selectedSlots=[];detailsVisible=true;updateSummaryAndPrice();syncSheetSteps();updateSendVisibility();loadBookings();}
 document.addEventListener("click",function(event){
  const opener=event.target.closest?event.target.closest("[data-open-sheet]"):null;
  if(opener){event.preventDefault();openSheet("details");return;}
@@ -677,7 +678,7 @@ function msToCairoHour(){const c=cairoClock();return Math.max(1500,((59-c.minute
 function scheduleHourTick(){if(hourTick)clearTimeout(hourTick);hourTick=setTimeout(function(){expireSlots();scheduleHourTick();},msToCairoHour());}
 syncSheetSteps();expireSlots();scheduleHourTick();
 const iosLike=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const appBox=$("appDownload");if(appBox&&!iosLike)appBox.hidden=false;
+const inApp=/;\s*wv\)/.test(navigator.userAgent)||/ElClasicoApp/i.test(navigator.userAgent);const appBox=$("appDownload");if(appBox&&!iosLike&&!inApp)appBox.hidden=false;
 if(!dateInput.value)dateInput.value=cairoToday();updateSummaryAndPrice();renderHours();refreshSite();syncSheetSteps();
 setInterval(()=>{
  if(!document.hidden)refreshSite();
