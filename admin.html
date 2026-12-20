@@ -786,6 +786,48 @@ function findRepeatConflict(dates,startHour,duration){
   return null;
 }
  
+/* إظهار سبب الرفض الحقيقي من الدالة بدل الرسالة العامة */
+async function functionErrorDetail(error){
+  let status=0,message="";
+  try{
+    const response=error&&error.context;
+    if(response&&typeof response.status==="number"){
+      status=response.status;
+      let text="";
+      try{text=await response.text();}catch(ignored){}
+      if(text){
+        try{const parsed=JSON.parse(text);message=parsed.error||parsed.message||text;}
+        catch(ignored){message=text;}
+      }
+    }
+  }catch(ignored){}
+  if(!message)message=(error&&error.message)||"";
+  return {status,message};
+}
+async function callAdminFunction(payload,fallbackMessage){
+  let result=await supabase.functions.invoke('hyper-endpoint',{body:payload});
+  if(!result.error&&!(result.data&&result.data.error))return result.data;
+  let detail=result.error?await functionErrorDetail(result.error):{status:0,message:(result.data&&result.data.error)||""};
+  // رفض الصلاحية لا يكتب شيئًا، فنحدّث الجلسة ونحاول مرة واحدة.
+  if(detail.status===401||detail.status===403){
+    try{
+      const {error:refreshError}=await supabase.auth.refreshSession();
+      if(!refreshError){
+        const retry=await supabase.functions.invoke('hyper-endpoint',{body:payload});
+        if(!retry.error&&!(retry.data&&retry.data.error))return retry.data;
+        if(retry.error){
+          const retryDetail=await functionErrorDetail(retry.error);
+          detail={status:retryDetail.status||detail.status,message:retryDetail.message||detail.message};
+        }
+      }
+    }catch(ignored){}
+  }
+  const reason=detail.message||fallbackMessage;
+  if(detail.status===401||detail.status===403){
+    throw new Error(`${reason} إذا كنت متأكدًا من صلاحيات حسابك، سجّل الخروج ثم الدخول من جديد.`);
+  }
+  throw new Error(detail.status?`${reason} (${detail.status})`:reason);
+}
 async function addManualBooking(){
   const customer_name=$('manualCustomerName').value.trim(),phone=$('manualPhone').value.trim(),booking_date=$('manualDate').value;
   const start_hour=selectedManualHours.length?selectedManualHours[0]:null,duration=selectedManualHours.length;
@@ -819,10 +861,7 @@ async function addManualBooking(){
   try{
     for(const date of dates){
       msg('manualBookingMessage',repeat?`جاري إنشاء الحجوزات (${successCount+1} من ${dates.length})...`:'جاري التحقق من الموعد وإضافة الحجز...');
-      const {data,error}=await supabase.functions.invoke('hyper-endpoint',{
-        body:{action:'manual_booking',customer_name,phone,booking_date:date,start_hour,duration,paid_amount}
-      });
-      if(error||data?.error)throw new Error(data?.error||error?.message||'تعذر إضافة الحجز اليدوي.');
+      const data=await callAdminFunction({action:'manual_booking',customer_name,phone,booking_date:date,start_hour,duration,paid_amount},'تعذر إضافة الحجز اليدوي.');
       successCount++;totalPrice+=Number(data?.booking?.price??0);
     }
     $('manualCustomerName').value='';$('manualPhone').value='';$('manualDate').value='';$('manualStartHour').value='';$('manualDuration').value='1';$('manualPaidAmount').value='0';
