@@ -167,6 +167,8 @@ h2{font-size:clamp(28px,4vw,46px);line-height:1.15;font-weight:900;letter-spacin
 #sheetStep1 .step-tag{margin-top:0}
 .sheet-date{margin-top:14px;flex:1 1 auto;min-width:0}
 .sheet-next{margin-top:14px;width:100%}
+.sheet-next-primary{background:var(--amber);color:#170F02;border:1px solid rgba(255,255,255,.18);font-size:16px;font-weight:900;box-shadow:0 10px 26px rgba(255,194,75,.34)}
+.sheet-next-primary:hover{background:var(--amber);color:#170F02;filter:brightness(1.07);box-shadow:0 12px 32px rgba(255,194,75,.46)}
 .picked-recap{margin:12px 0 0;padding:10px 12px;border:1px solid rgba(255,194,75,.3);border-radius:10px;background:rgba(255,194,75,.06);color:#EBC97F;font-size:12.5px;font-weight:700;text-align:right;line-height:1.7}
 .picked-recap[hidden]{display:none}
 .field-error{border-color:#E4674F!important;box-shadow:0 0 0 3px rgba(228,103,79,.2)!important}
@@ -326,7 +328,7 @@ footer strong{display:block;color:var(--txt);font-size:14px;margin-top:6px;font-
      <div class="field-date sheet-date"><label for="booking_date">تاريخ الحجز</label><input type="date" id="booking_date" name="booking_date" required></div>
      <div id="hoursContainer"></div>
      <div class="legend"><span><i class="dot" style="border:1.5px solid #A9E86A"></i> متاح</span><span><i class="dot" style="background:#FFC24B"></i> تحت المراجعة</span><span><i class="dot" style="background:#E4674F"></i> محجوز</span><span><i class="dot" style="background:#A9E86A"></i> اختيارك</span></div>
-     <button type="button" class="btn btn-outline sheet-next" id="toDetails" hidden>أكمل البيانات</button>
+     <button type="button" class="btn sheet-next sheet-next-primary" id="toDetails" hidden>أكمل الحجز</button>
     </div>
     <div class="sheet-step" id="sheetStep3" hidden>
      <p class="step-tag"><i>3</i> راجع وأرسل</p>
@@ -452,7 +454,7 @@ function renderHours(){
  const date=dateInput.value;hoursContainer.innerHTML="";if(siteSettings?.open_24_hours===false){hoursContainer.innerHTML='<div class="closed-banner">الحجز متوقف حاليًا.</div>';return;}
  if(!date){hoursContainer.textContent="اختر تاريخ الحجز أولاً لعرض الساعات";return;}
  const grid=document.createElement("div");grid.className="hours-grid";for(let h=0;h<24;h++)grid.appendChild(createHourButton(dateHourValue(date,h)));hoursContainer.appendChild(grid);
- if(selectedSlots.length){const next=selectedSlots[selectedSlots.length-1]+3600000,nextDate=dateFromTimestamp(next);if(nextDate!==date&&selectedSlots.length<3){const box=document.createElement("div");box.className="next-day-box";const title=document.createElement("div");title.className="next-day-title";title.textContent="الساعة التالية من اليوم التالي: "+formatDate(nextDate);box.appendChild(title);const g=document.createElement("div");g.className="hours-grid";g.appendChild(createHourButton(next));box.appendChild(g);hoursContainer.appendChild(box);}}
+ const nextDaySlots=selectedSlots.filter(function(ts){return dateFromTimestamp(ts)!==date;});const candidateNext=selectedSlots.length?selectedSlots[selectedSlots.length-1]+3600000:null;const candidateIsNextDay=!!candidateNext&&dateFromTimestamp(candidateNext)!==date;if(nextDaySlots.length||candidateIsNextDay){const box=document.createElement("div");box.className="next-day-box";const title=document.createElement("div");title.className="next-day-title";title.textContent="الساعة التالية من اليوم التالي: "+formatDate(dateFromTimestamp(nextDaySlots.length?nextDaySlots[0]:candidateNext));box.appendChild(title);const g=document.createElement("div");g.className="hours-grid";nextDaySlots.forEach(function(ts){g.appendChild(createHourButton(ts));});if(candidateIsNextDay&&selectedSlots.length<3&&!selectedSlots.includes(candidateNext))g.appendChild(createHourButton(candidateNext));box.appendChild(g);hoursContainer.appendChild(box);}
 }
 async function postFunction(payload){const response=await fetch(FUNCTION_URL,{method:"POST",headers:{"Content-Type":"application/json",...REST_HEADERS},body:JSON.stringify(payload)});const result=await response.json();if(!response.ok)throw new Error(result.error||"حدث خطأ في الاتصال");return result;}
 async function loadBookings(){
@@ -626,7 +628,7 @@ function flagField(el){if(!el)return;el.classList.add("field-error");try{el.scro
 function updateSendVisibility(){const name=$("customer_name"),phone=$("phone"),btn=$("submitButton");if(!btn)return;const ready=!!(name&&name.value.trim()&&phone&&/^\d{11}$/.test(phone.value.trim()));btn.classList.toggle("is-dim",!ready);btn.setAttribute("aria-disabled",ready?"false":"true");}
 function updateRecap(){const el=$("pickedRecap");if(!el)return;if(!selectedSlots.length){el.hidden=true;el.textContent="";return;}const first=selectedSlots[0],last=selectedSlots[selectedSlots.length-1]+3600000;el.textContent="موعدك: "+formatDate(dateFromTimestamp(first))+" · "+hourLabel(hourFromTimestamp(first))+" إلى "+hourLabel(hourFromTimestamp(last))+" · "+selectedSlots.length+" ساعة · "+calculatePrice(selectedSlots)+" جنيه";el.hidden=false;}
 let detailsVisible=true;
-function syncSheetSteps(){const s3=$("sheetStep3"),next=$("toDetails"),s1=$("sheetStep1");if(s1)s1.hidden=!detailsVisible;if(s3)s3.hidden=false;if(next)next.hidden=!(selectedSlots.length&&!detailsVisible);updateRecap();updateSendVisibility();}
+function syncSheetSteps(){const s3=$("sheetStep3"),next=$("toDetails"),s1=$("sheetStep1"),send=$("submitButton");if(s1)s1.hidden=!detailsVisible;if(s3)s3.hidden=false;if(next)next.hidden=!(selectedSlots.length&&!detailsVisible);if(send)send.hidden=!detailsVisible;updateRecap();updateSendVisibility();}
 function scrollPanelTo(id){if(!sheetPanel)return;const el=$(id);if(!el)return;sheetPanel.scrollTop=Math.max(0,el.offsetTop-10);}
 function openSheet(mode){if(!sheetEl)return;detailsVisible=(mode!=="schedule");syncSheetSteps();const title=$("sheetTitle");if(title)title.textContent=(mode==="schedule")?"المواعيد المتاحة":"احجز ملعبك الآن";sheetEl.classList.add("open");document.documentElement.style.overflow="hidden";if(sheetPanel)sheetPanel.scrollTop=0;}
 function closeSheet(){if(!sheetEl)return;sheetEl.classList.remove("open");document.documentElement.style.overflow="";resetSheetToToday();}
