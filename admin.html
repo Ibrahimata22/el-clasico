@@ -6,123 +6,191 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>إدارة ملعب الكلاسيكو</title>
 <style>
-:root{--bg:#0d151d;--panel:#17232e;--panel2:#202f3c;--gold:#d6b35c;--text:#f4f6f8;--muted:#aab6c0;--green:#24945b;--red:#c84b4b;--orange:#d99036;--blue:#397ba8;--border:#304250}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0}
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAEtcABQAAAAAr7gAAErtAAUZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoZHG59kHIc8P0hWQVKFIgZgP1NUQVSBHicuAIE2L2wRCArreN0PMIGpLgE2AiQDhXwLgwwABCAFhS4HIAwHG2alFcptJ9w2AIhrOdMmMgpp5mZlGYkQNg4BMfPViv8/HjdEFLIDqk17iCwYOokEyykn1SiqcrXJSRdKxpgyGnjbh9Kjw6rKv4zoiiOSuEkSrI2Rvm+QktGoaYkWZRYmohvnsJAURByh30UmHr3TokVht05tmGoQZF07acpnfxOIBmVp7LfxBFdDVxR9x1dHb/HgQbN/eQ4PF4n2rvY/h9ZhZfSlIJDJrD3Zf7PAtmGvbCcvz8d/V/2vHXGy+hLoucb7BN01z8KfwMrh+bn13v/Lv6j6xIJtbIDENnrUgBGC0hMsQGYFA0/PjgtPz4u06sS40mvrktPGOIxTVIwNzzb7Byz1qkN/VvJQ76yFuVYxmWAFRq/iKvL/zYPf1v8PJ7qMrcBo0hVFMFYQAyvQ3khvRnze76p+ucQ/3u79JRikkGA0oI1tCWbS5j83qU/bUfGOrPlRr3Pf+75Nu2I2pq1jlgZKRCFiiCVOwAvFvjbfXei3wCNf615ciiyKZ+/Gx0WKjI8P6X295K+ApjnApV0nu9cVrKAKqhfChRMNC+Af/vuf+3fPTfKRSLhKNydZ1XUIEkF9cFX2GTFWv9/KztsPHPddQkQl49MhWwwczQ21SFyKkNe8ZUIhTVCT3125APr1S2fT3xWXumldCP/3kr0kwNL302R3DL6pJhwIhxUYjbUI5/D/f1qzuf9OOJsNLRNC6aFVic13OI3a+TPDnMzLn7K70EPpTU0QioMCh26u1OObKlUoJMJiLMKBMPy9qWn7HhKXBBUylEGPae/JDRxrHHGKJ9m5cudculz83cUCuwAIkICOAHgSQCUAPElL8M4Cj5KMXYA8pCOVAk8OIdPp4+KeTmGV6ZBS0YQUypC71NrdFaWb0kXp3hCbJHWj3/oiIiISJOR7V5moyGZktrhiGTKOs5ARzU02FfDUTnmOsRYtGu1R/3n0ca4fMBIBoQma+yzD6dl21QqQNFiASirfny5QXMANQO4M5JEQGIgAIqODOIKgWnWgRp2gsAUQC/mhvpKA6XMC6pTTUA0szjjjz7vfx5lpMR/VPv9kF+FFz8vHF3cgAwZAEB5XDRICwoabTwUvDyDMTylxw3Q0EOX5VIzK56igJX85i91vFHxqJ8sqAzmoAdZkJ+6/sqTbgMBbdxDRV0dzdzjYHNAQnOCf9GzApUC2ByDrQJ4OgXxCH4B1HqABAb6+FR8BEPB3B42cC/WAAuQxV0r+jF3mKVeV11bP1yBbH9rxj6qPZBxL+GpMX9eJ7JOWk4FvM390/Tj3p6GfXj8/4QL/gueC9yKNpwskwf178u+1f8T9kfJH/Z/Ffyf3y/oT+uv+raS3dnvjmabRvKl1cfumzh2dB7p3GPcZDxgPmvdb37BE2203XJvH98zBLcF9wfd/V44vGz89fml+02KsYJKSerEcXtYOrIxVxhdoRYxqVnXZfAfl1ybSlLvgGL4LrsRxu9KOO7Gc80ZTmq4BBggBZNYK0R4x2iNFB6Qoca8l4a5L0m2WpNstlR+21Dw5+tOp0V+uXGrfDCIQAgLZbhnVs12voniZ8perfkPAh2443HQqe5fm9wL/B91gHfkwEH9U9JO2fs4nn7PtCw5+ydLv2vBTj4sAHQIBZE5EJs2kt2a33jlg2yzZPsctn+N2zLK+ucP8ueG9eVrPPJsEELCVQt2wiy5h/MC/TZecAO3dG5sK2BEA5jwKAvW+avBuATy42x3qCkiv7 ... [٢٣ KB more on this line: see the Edit tab]
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:400;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAEJgABQAAAAAe2gAAEHwAAUZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoJJG58EHIY6P0hWQVKETgZgP1NUQVSBHicuAIFiL2wRCArJGLkjMOwMATYCJAOEKAuCFgAEIAWFLgcgDAcb/HATbgw96A4I7leW0kURbBwE/oG0MirqFeVkmP1fDjSJq3E1D6HgQRGtthZQVo92rScr7KzFeT3doT3zVgGUjB9HTXZrK5QTYT+PFYslxgGBQvBPjDBEjBEXFmvs7bR3MCEMrNgOf8aQa0do7JPkkuf/8+frPneepI+yHULuAKB10hN1jDURr95tCLv8+f9xs/6+ECCEkIQkBAgWAl6kBUrFpzoVG/GVmdn1rz5dvonNmnatXRk73dGO6LY+0ul0SpWW4Wm6+hfwFFkqlhptVCemM/GJTibWNknNUzE8Bb+jiC6wikubrBp4WVH0y67D3jnH96fNS/zDXzEL4yTd7p3ytHS6NQKpAhb0sJ/s3We4KQ6cWESxmaqpDUuJm8rt+xqtgRExZr6tmZxML7fNsmInUX+KahBLwOMkhCgRgsX/b+7zzSQp3DeTFapVDMaVJzgfOFSGjE10LavdylaxYr9nJ3NWiQ0Uah5cBH4dAL0adu61V38CmrkFGqTmYAcdO7YlWSL+68SXf2CZjIcwAQtidm4OSlgp1QqlANdbghLkzu/F6P2l7aktSbMi6O+XqfSen9elf9WTU3cmN7MKcgEkvQCYDtjft7e39/VvT6XerU7VbSXZPrn101rn0gtKaXAlpdQCYCbDwxoyTWmABhCHGeOEBlCQ/9+f6vpuopOjbHLxhp9SukrpJcMUXubOHTt9yyAKSAr9KPRsF374hZ/dcriAtLVb+UqhZ7vww26KMHXM6QbAG/CKy9px71p/ie55kKE7ylVO00Xnn3/+fr2c8LoP7yxbhzK7LIsxxGOIMcR4jJRalmuZ6V9BpJxKdoHnMlzyeO3BhAqnWHilaWgI4gp1w7QYZiQwkZXZOJiLm3l4mV+YRRWyhARLKe5cohzmqw8guGANKjzXFsAuwIEQ7B0AgEP8wQAEdNLUQFSPgT74T8OC9v8NFRB9up+5FLrm/9A36h5zjcmTwpQ0bZ623ZjbWLaV9qZ97ZZpRrx9RCneKd0pzx1Ug7Bwt6k7IztxUjO1Ujdbt2xOuSGobG8yiSWVTO3fcYUU1g7thApqZ44U0q4cK8KpMFKDmpEV26E98vtB7/xN4y1umrtuHpNG7Xb5QuBE8t3iAVgBBMxJ6zX9iJ/DD3LPT8YTIPfCeF8nqIAD+n8IitJAXbAn5+SCOJ5vn7l1i8Y8OwQEXz1FA2BBtXZ+Ca2SRqzyliHDrkAoG4VFRFWrUatOt6Q+SxDs7wQCpupqALGPfrqskjqOQuRWTn/qsKfPQ24ZeH3k6d7m6EaV0EMw7cwLTn37PDf9rs2USm2Nnn+bXOA0C6a/h2m5mgjY9ujooh470ag3p4c5lYu/NY1lF6+RkJEtJjtt/fI280t/t+D/XjVkykIoZCFL6dRpe25WxM36Zs17hQj0ivbB1+evta+u1kwjVGKIAsHgNEh6FAbLiCcwEZlZSRycZEEhYQWKJKSkfdSBcijP/UTvg5MajgkMlzSDev3a3C3fHrI1GgoWblSdI9CWyKQwQbws4dCjmvsWzdjFCPhJMVJ2oyxTFk4G9/fCIvtm7zZimrQCLVXVUOSUMt3cZbYULNVvAuvJjaKBrSgEpKKukpGW4RLE8cdUnRChnZnsFD+m5nuYLcEwpahDreTA3qDetXTqadoXfK5PzLNxLuvYzDQCQ0mgNBaEAoGNSWw1vyFTIkWNHTSZQUYVFKeK2zGoI496uzbGNRroi8lu7wNx/ ... [٢٠ KB more on this line: see the Edit tab]
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAEtcABQAAAAAr7gAAErtAAUZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoZHG59kHIc8P0hWQVKFIgZgP1NUQVSBHicuAIE2L2wRCArreN0PMIGpLgE2AiQDhXwLgwwABCAFhS4HIAwHG2alFcptJ9w2AIhrOdMmMgpp5mZlGYkQNg4BMfPViv8/HjdEFLIDqk17iCwYOokEyykn1SiqcrXJSRdKxpgyGnjbh9Kjw6rKv4zoiiOSuEkSrI2Rvm+QktGoaYkWZRYmohvnsJAURByh30UmHr3TokVht05tmGoQZF07acpnfxOIBmVp7LfxBFdDVxR9x1dHb/HgQbN/eQ4PF4n2rvY/h9ZhZfSlIJDJrD3Zf7PAtmGvbCcvz8d/V/2vHXGy+hLoucb7BN01z8KfwMrh+bn13v/Lv6j6xIJtbIDENnrUgBGC0hMsQGYFA0/PjgtPz4u06sS40mvrktPGOIxTVIwNzzb7Byz1qkN/VvJQ76yFuVYxmWAFRq/iKvL/zYPf1v8PJ7qMrcBo0hVFMFYQAyvQ3khvRnze76p+ucQ/3u79JRikkGA0oI1tCWbS5j83qU/bUfGOrPlRr3Pf+75Nu2I2pq1jlgZKRCFiiCVOwAvFvjbfXei3wCNf615ciiyKZ+/Gx0WKjI8P6X295K+ApjnApV0nu9cVrKAKqhfChRMNC+Af/vuf+3fPTfKRSLhKNydZ1XUIEkF9cFX2GTFWv9/KztsPHPddQkQl49MhWwwczQ21SFyKkNe8ZUIhTVCT3125APr1S2fT3xWXumldCP/3kr0kwNL302R3DL6pJhwIhxUYjbUI5/D/f1qzuf9OOJsNLRNC6aFVic13OI3a+TPDnMzLn7K70EPpTU0QioMCh26u1OObKlUoJMJiLMKBMPy9qWn7HhKXBBUylEGPae/JDRxrHHGKJ9m5cudculz83cUCuwAIkICOAHgSQCUAPElL8M4Cj5KMXYA8pCOVAk8OIdPp4+KeTmGV6ZBS0YQUypC71NrdFaWb0kXp3hCbJHWj3/oiIiISJOR7V5moyGZktrhiGTKOs5ARzU02FfDUTnmOsRYtGu1R/3n0ca4fMBIBoQma+yzD6dl21QqQNFiASirfny5QXMANQO4M5JEQGIgAIqODOIKgWnWgRp2gsAUQC/mhvpKA6XMC6pTTUA0szjjjz7vfx5lpMR/VPv9kF+FFz8vHF3cgAwZAEB5XDRICwoabTwUvDyDMTylxw3Q0EOX5VIzK56igJX85i91vFHxqJ8sqAzmoAdZkJ+6/sqTbgMBbdxDRV0dzdzjYHNAQnOCf9GzApUC2ByDrQJ4OgXxCH4B1HqABAb6+FR8BEPB3B42cC/WAAuQxV0r+jF3mKVeV11bP1yBbH9rxj6qPZBxL+GpMX9eJ7JOWk4FvM390/Tj3p6GfXj8/4QL/gueC9yKNpwskwf178u+1f8T9kfJH/Z/Ffyf3y/oT+uv+raS3dnvjmabRvKl1cfumzh2dB7p3GPcZDxgPmvdb37BE2203XJvH98zBLcF9wfd/V44vGz89fml+02KsYJKSerEcXtYOrIxVxhdoRYxqVnXZfAfl1ybSlLvgGL4LrsRxu9KOO7Gc80ZTmq4BBggBZNYK0R4x2iNFB6Qoca8l4a5L0m2WpNstlR+21Dw5+tOp0V+uXGrfDCIQAgLZbhnVs12voniZ8perfkPAh2443HQqe5fm9wL/B91gHfkwEH9U9JO2fs4nn7PtCw5+ydLv2vBTj4sAHQIBZE5EJs2kt2a33jlg2yzZPsctn+N2zLK+ucP8ueG9eVrPPJsEELCVQt2wiy5h/MC/TZecAO3dG5sK2BEA5jwKAvW+avBuATy42x3qCkiv7 ... [٢٣ KB more on this line: see the Edit tab]
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:700;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAEJgABQAAAAAe2gAAEHwAAUZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoJJG58EHIY6P0hWQVKETgZgP1NUQVSBHicuAIFiL2wRCArJGLkjMOwMATYCJAOEKAuCFgAEIAWFLgcgDAcb/HATbgw96A4I7leW0kURbBwE/oG0MirqFeVkmP1fDjSJq3E1D6HgQRGtthZQVo92rScr7KzFeT3doT3zVgGUjB9HTXZrK5QTYT+PFYslxgGBQvBPjDBEjBEXFmvs7bR3MCEMrNgOf8aQa0do7JPkkuf/8+frPneepI+yHULuAKB10hN1jDURr95tCLv8+f9xs/6+ECCEkIQkBAgWAl6kBUrFpzoVG/GVmdn1rz5dvonNmnatXRk73dGO6LY+0ul0SpWW4Wm6+hfwFFkqlhptVCemM/GJTibWNknNUzE8Bb+jiC6wikubrBp4WVH0y67D3jnH96fNS/zDXzEL4yTd7p3ytHS6NQKpAhb0sJ/s3We4KQ6cWESxmaqpDUuJm8rt+xqtgRExZr6tmZxML7fNsmInUX+KahBLwOMkhCgRgsX/b+7zzSQp3DeTFapVDMaVJzgfOFSGjE10LavdylaxYr9nJ3NWiQ0Uah5cBH4dAL0adu61V38CmrkFGqTmYAcdO7YlWSL+68SXf2CZjIcwAQtidm4OSlgp1QqlANdbghLkzu/F6P2l7aktSbMi6O+XqfSen9elf9WTU3cmN7MKcgEkvQCYDtjft7e39/VvT6XerU7VbSXZPrn101rn0gtKaXAlpdQCYCbDwxoyTWmABhCHGeOEBlCQ/9+f6vpuopOjbHLxhp9SukrpJcMUXubOHTt9yyAKSAr9KPRsF374hZ/dcriAtLVb+UqhZ7vww26KMHXM6QbAG/CKy9px71p/ie55kKE7ylVO00Xnn3/+fr2c8LoP7yxbhzK7LIsxxGOIMcR4jJRalmuZ6V9BpJxKdoHnMlzyeO3BhAqnWHilaWgI4gp1w7QYZiQwkZXZOJiLm3l4mV+YRRWyhARLKe5cohzmqw8guGANKjzXFsAuwIEQ7B0AgEP8wQAEdNLUQFSPgT74T8OC9v8NFRB9up+5FLrm/9A36h5zjcmTwpQ0bZ623ZjbWLaV9qZ97ZZpRrx9RCneKd0pzx1Ug7Bwt6k7IztxUjO1Ujdbt2xOuSGobG8yiSWVTO3fcYUU1g7thApqZ44U0q4cK8KpMFKDmpEV26E98vtB7/xN4y1umrtuHpNG7Xb5QuBE8t3iAVgBBMxJ6zX9iJ/DD3LPT8YTIPfCeF8nqIAD+n8IitJAXbAn5+SCOJ5vn7l1i8Y8OwQEXz1FA2BBtXZ+Ca2SRqzyliHDrkAoG4VFRFWrUatOt6Q+SxDs7wQCpupqALGPfrqskjqOQuRWTn/qsKfPQ24ZeH3k6d7m6EaV0EMw7cwLTn37PDf9rs2USm2Nnn+bXOA0C6a/h2m5mgjY9ujooh470ag3p4c5lYu/NY1lF6+RkJEtJjtt/fI280t/t+D/XjVkykIoZCFL6dRpe25WxM36Zs17hQj0ivbB1+evta+u1kwjVGKIAsHgNEh6FAbLiCcwEZlZSRycZEEhYQWKJKSkfdSBcijP/UTvg5MajgkMlzSDev3a3C3fHrI1GgoWblSdI9CWyKQwQbws4dCjmvsWzdjFCPhJMVJ2oyxTFk4G9/fCIvtm7zZimrQCLVXVUOSUMt3cZbYULNVvAuvJjaKBrSgEpKKukpGW4RLE8cdUnRChnZnsFD+m5nuYLcEwpahDreTA3qDetXTqadoXfK5PzLNxLuvYzDQCQ0mgNBaEAoGNSWw1vyFTIkWNHTSZQUYVFKeK2zGoI496uzbGNRroi8lu7wNx/ ... [٢٠ KB more on this line: see the Edit tab]
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:900;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAEtcABQAAAAAr7gAAErtAAUZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoZHG59kHIc8P0hWQVKFIgZgP1NUQVSBHicuAIE2L2wRCArreN0PMIGpLgE2AiQDhXwLgwwABCAFhS4HIAwHG2alFcptJ9w2AIhrOdMmMgpp5mZlGYkQNg4BMfPViv8/HjdEFLIDqk17iCwYOokEyykn1SiqcrXJSRdKxpgyGnjbh9Kjw6rKv4zoiiOSuEkSrI2Rvm+QktGoaYkWZRYmohvnsJAURByh30UmHr3TokVht05tmGoQZF07acpnfxOIBmVp7LfxBFdDVxR9x1dHb/HgQbN/eQ4PF4n2rvY/h9ZhZfSlIJDJrD3Zf7PAtmGvbCcvz8d/V/2vHXGy+hLoucb7BN01z8KfwMrh+bn13v/Lv6j6xIJtbIDENnrUgBGC0hMsQGYFA0/PjgtPz4u06sS40mvrktPGOIxTVIwNzzb7Byz1qkN/VvJQ76yFuVYxmWAFRq/iKvL/zYPf1v8PJ7qMrcBo0hVFMFYQAyvQ3khvRnze76p+ucQ/3u79JRikkGA0oI1tCWbS5j83qU/bUfGOrPlRr3Pf+75Nu2I2pq1jlgZKRCFiiCVOwAvFvjbfXei3wCNf615ciiyKZ+/Gx0WKjI8P6X295K+ApjnApV0nu9cVrKAKqhfChRMNC+Af/vuf+3fPTfKRSLhKNydZ1XUIEkF9cFX2GTFWv9/KztsPHPddQkQl49MhWwwczQ21SFyKkNe8ZUIhTVCT3125APr1S2fT3xWXumldCP/3kr0kwNL302R3DL6pJhwIhxUYjbUI5/D/f1qzuf9OOJsNLRNC6aFVic13OI3a+TPDnMzLn7K70EPpTU0QioMCh26u1OObKlUoJMJiLMKBMPy9qWn7HhKXBBUylEGPae/JDRxrHHGKJ9m5cudculz83cUCuwAIkICOAHgSQCUAPElL8M4Cj5KMXYA8pCOVAk8OIdPp4+KeTmGV6ZBS0YQUypC71NrdFaWb0kXp3hCbJHWj3/oiIiISJOR7V5moyGZktrhiGTKOs5ARzU02FfDUTnmOsRYtGu1R/3n0ca4fMBIBoQma+yzD6dl21QqQNFiASirfny5QXMANQO4M5JEQGIgAIqODOIKgWnWgRp2gsAUQC/mhvpKA6XMC6pTTUA0szjjjz7vfx5lpMR/VPv9kF+FFz8vHF3cgAwZAEB5XDRICwoabTwUvDyDMTylxw3Q0EOX5VIzK56igJX85i91vFHxqJ8sqAzmoAdZkJ+6/sqTbgMBbdxDRV0dzdzjYHNAQnOCf9GzApUC2ByDrQJ4OgXxCH4B1HqABAb6+FR8BEPB3B42cC/WAAuQxV0r+jF3mKVeV11bP1yBbH9rxj6qPZBxL+GpMX9eJ7JOWk4FvM390/Tj3p6GfXj8/4QL/gueC9yKNpwskwf178u+1f8T9kfJH/Z/Ffyf3y/oT+uv+raS3dnvjmabRvKl1cfumzh2dB7p3GPcZDxgPmvdb37BE2203XJvH98zBLcF9wfd/V44vGz89fml+02KsYJKSerEcXtYOrIxVxhdoRYxqVnXZfAfl1ybSlLvgGL4LrsRxu9KOO7Gc80ZTmq4BBggBZNYK0R4x2iNFB6Qoca8l4a5L0m2WpNstlR+21Dw5+tOp0V+uXGrfDCIQAgLZbhnVs12voniZ8perfkPAh2443HQqe5fm9wL/B91gHfkwEH9U9JO2fs4nn7PtCw5+ydLv2vBTj4sAHQIBZE5EJs2kt2a33jlg2yzZPsctn+N2zLK+ucP8ueG9eVrPPJsEELCVQt2wiy5h/MC/TZecAO3dG5sK2BEA5jwKAvW+avBuATy42x3qCkiv7 ... [٢٣ KB more on this line: see the Edit tab]
+@font-face{font-family:'Alexandria';font-style:normal;font-weight:900;font-display:swap;src:url(data:font/woff2;base64,d09GMgABAAAAAEJgABQAAAAAe2gAAEHwAAUZmgAAAAAAAAAAAAAAAAAAAAAAAAAAGoJJG58EHIY6P0hWQVKETgZgP1NUQVSBHicuAIFiL2wRCArJGLkjMOwMATYCJAOEKAuCFgAEIAWFLgcgDAcb/HATbgw96A4I7leW0kURbBwE/oG0MirqFeVkmP1fDjSJq3E1D6HgQRGtthZQVo92rScr7KzFeT3doT3zVgGUjB9HTXZrK5QTYT+PFYslxgGBQvBPjDBEjBEXFmvs7bR3MCEMrNgOf8aQa0do7JPkkuf/8+frPneepI+yHULuAKB10hN1jDURr95tCLv8+f9xs/6+ECCEkIQkBAgWAl6kBUrFpzoVG/GVmdn1rz5dvonNmnatXRk73dGO6LY+0ul0SpWW4Wm6+hfwFFkqlhptVCemM/GJTibWNknNUzE8Bb+jiC6wikubrBp4WVH0y67D3jnH96fNS/zDXzEL4yTd7p3ytHS6NQKpAhb0sJ/s3We4KQ6cWESxmaqpDUuJm8rt+xqtgRExZr6tmZxML7fNsmInUX+KahBLwOMkhCgRgsX/b+7zzSQp3DeTFapVDMaVJzgfOFSGjE10LavdylaxYr9nJ3NWiQ0Uah5cBH4dAL0adu61V38CmrkFGqTmYAcdO7YlWSL+68SXf2CZjIcwAQtidm4OSlgp1QqlANdbghLkzu/F6P2l7aktSbMi6O+XqfSen9elf9WTU3cmN7MKcgEkvQCYDtjft7e39/VvT6XerU7VbSXZPrn101rn0gtKaXAlpdQCYCbDwxoyTWmABhCHGeOEBlCQ/9+f6vpuopOjbHLxhp9SukrpJcMUXubOHTt9yyAKSAr9KPRsF374hZ/dcriAtLVb+UqhZ7vww26KMHXM6QbAG/CKy9px71p/ie55kKE7ylVO00Xnn3/+fr2c8LoP7yxbhzK7LIsxxGOIMcR4jJRalmuZ6V9BpJxKdoHnMlzyeO3BhAqnWHilaWgI4gp1w7QYZiQwkZXZOJiLm3l4mV+YRRWyhARLKe5cohzmqw8guGANKjzXFsAuwIEQ7B0AgEP8wQAEdNLUQFSPgT74T8OC9v8NFRB9up+5FLrm/9A36h5zjcmTwpQ0bZ623ZjbWLaV9qZ97ZZpRrx9RCneKd0pzx1Ug7Bwt6k7IztxUjO1Ujdbt2xOuSGobG8yiSWVTO3fcYUU1g7thApqZ44U0q4cK8KpMFKDmpEV26E98vtB7/xN4y1umrtuHpNG7Xb5QuBE8t3iAVgBBMxJ6zX9iJ/DD3LPT8YTIPfCeF8nqIAD+n8IitJAXbAn5+SCOJ5vn7l1i8Y8OwQEXz1FA2BBtXZ+Ca2SRqzyliHDrkAoG4VFRFWrUatOt6Q+SxDs7wQCpupqALGPfrqskjqOQuRWTn/qsKfPQ24ZeH3k6d7m6EaV0EMw7cwLTn37PDf9rs2USm2Nnn+bXOA0C6a/h2m5mgjY9ujooh470ag3p4c5lYu/NY1lF6+RkJEtJjtt/fI280t/t+D/XjVkykIoZCFL6dRpe25WxM36Zs17hQj0ivbB1+evta+u1kwjVGKIAsHgNEh6FAbLiCcwEZlZSRycZEEhYQWKJKSkfdSBcijP/UTvg5MajgkMlzSDev3a3C3fHrI1GgoWblSdI9CWyKQwQbws4dCjmvsWzdjFCPhJMVJ2oyxTFk4G9/fCIvtm7zZimrQCLVXVUOSUMt3cZbYULNVvAuvJjaKBrSgEpKKukpGW4RLE8cdUnRChnZnsFD+m5nuYLcEwpahDreTA3qDetXTqadoXfK5PzLNxLuvYzDQCQ0mgNBaEAoGNSWw1vyFTIkWNHTSZQUYVFKeK2zGoI496uzbGNRroi8lu7wNx/ ... [٢٠ KB more on this line: see the Edit tab]
+/* ===== El Clasico admin — redesign in the booking page's language ===== */
+:root{
+  --ink:#05070A;--ink2:#080C10;--panel:#0C1216;--panel2:#101820;
+  --line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.14);
+  --amber:#FFC24B;--lime:#A9E86A;--red:#E4674F;--violet:#C29CFF;
+  --txt:#F2F5F1;--muted:#94A29B;--dim:#78857E;
+  --gold:var(--amber);--green:var(--lime);--orange:var(--amber);--blue:#7FB2D8;--bg:var(--ink);--text:var(--txt);--border:var(--line);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Alexandria',Arial,sans-serif;background:radial-gradient(120% 55% at 50% -8%,#111A21 0%,#05070A 58%) no-repeat,#05070A;background-attachment:fixed;color:var(--txt);line-height:1.75;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+::selection{background:var(--amber);color:#0A1206}
 .hidden{display:none!important}
-.login-screen{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at top,#263b49,#0d151d 65%)}
-.login-card{width:100%;max-width:420px;background:var(--panel);padding:30px;border:1px solid var(--border);border-radius:20px;text-align:center;box-shadow:0 20px 60px #0005}
-.logo{width:70px;height:70px;border-radius:20px;display:grid;place-items:center;margin:0 auto 15px;background:var(--gold);color:#14202a;font-size:25px;font-weight:bold}
-.login-card h1{color:var(--gold);font-size:25px}
-.login-card p{color:var(--muted)}
-.login-card input{margin-top:12px}
-.app{display:flex;min-height:100vh}
-.sidebar{width:255px;flex-shrink:0;background:#111d27;border-left:1px solid var(--border);padding:22px 15px;display:flex;flex-direction:column;position:fixed;right:0;top:0;bottom:0;z-index:10;overflow-y:auto}
-.brand{padding:8px 10px 24px;border-bottom:1px solid var(--border);margin-bottom:18px}
-.brand strong{display:block;color:var(--gold);font-size:21px}
-.brand small{color:var(--muted)}
-.nav-title{color:#788995;font-size:12px;margin:15px 10px 8px}
-.nav-btn{width:100%;text-align:right;padding:13px 12px;border-radius:10px;background:transparent;color:#c5d0d8;margin:3px 0;transition:.2s}
-.nav-btn:hover,.nav-btn.active{background:#293b49;color:var(--gold)}
-.nav-btn span{display:inline-block;width:27px}
-.sidebar-bottom{margin-top:auto;padding-top:20px}
-.logout-btn{background:#472c31;color:#ffb0b0;width:100%}
-.main{margin-right:255px;width:calc(100% - 255px);padding:25px;max-width:1600px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}
-.topbar h1{font-size:25px;margin:0}
-.topbar p{color:var(--muted);margin:7px 0 0;font-size:14px}
-.mobile-menu{display:none}
+hr{border:0;border-top:1px solid var(--line);margin:18px 0}
+.muted{color:var(--muted)}
+ 
+/* ---------- login ---------- */
+.login-screen{min-height:100vh;display:grid;place-items:center;padding:24px 20px}
+.login-card{width:100%;max-width:350px;background:linear-gradient(180deg,#0C1216,#080C10);border:1px solid var(--line);border-radius:22px;padding:26px 20px 22px;text-align:center;box-shadow:0 24px 60px #0009}
+.logo{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;margin:0 auto 14px;background:var(--amber);color:#170F02;font-size:20px;font-weight:900;letter-spacing:.02em;box-shadow:0 10px 26px rgba(255,194,75,.3)}
+.login-card h1{font-size:19px;font-weight:900;line-height:1.3;margin-bottom:4px}
+.login-card p{color:var(--muted);font-size:12px;margin-bottom:16px}
+.login-card input{margin-bottom:10px;text-align:right}
+.login-card .btn{width:100%}
+ 
+/* ---------- shell ---------- */
+.topbar{position:sticky;top:0;z-index:40;height:56px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 16px;background:rgba(5,7,10,.88);border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand .logo{width:32px;height:32px;border-radius:11px;margin:0;font-size:12px;box-shadow:none}
+.brand strong{display:block;font-size:12.5px;font-weight:900;letter-spacing:.08em;line-height:1.25;color:#fff}
+.brand small{display:block;font-size:10px;color:var(--muted);line-height:1.35}
+.icon-btn{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:#B9C4BD;font-size:14px}
+.icon-btn:active{background:rgba(228,103,79,.15);color:#F09A86}
+.tabs{position:sticky;top:56px;z-index:35;display:flex;gap:8px;overflow-x:auto;padding:10px 16px;background:rgba(5,7,10,.92);border-bottom:1px solid var(--line);backdrop-filter:blur(14px);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.nav-btn{flex:0 0 auto;padding:8px 14px;border-radius:999px;border:1px solid var(--line2);background:#0B1216;color:#B9C4BD;font-size:12px;font-weight:700;white-space:nowrap;transition:.15s}
+.nav-btn.active{background:var(--amber);border-color:var(--amber);color:#170F02;box-shadow:0 8px 20px rgba(255,194,75,.26)}
+.main{padding:16px 16px 48px;max-width:560px;margin:0 auto}
 .page{display:none}
 .page.active{display:block}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:20px}
-.panel h2,.panel h3{margin-top:0;color:var(--gold)}
-.panel-subtitle{color:var(--muted);font-size:13px;line-height:1.7}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.field{min-width:0}
-.field label{display:block;color:#cbd4db;font-size:14px;margin-bottom:8px}
-input,select,textarea{width:100%;padding:12px 13px;border-radius:9px;border:1px solid #435766;background:#101b24;color:white;outline:none;min-width:0}
-input:focus,select:focus,textarea:focus{border-color:var(--gold)}
-textarea{resize:vertical;min-height:85px}
-input[type="checkbox"]{width:auto;accent-color:var(--gold)}
-.check-line{display:flex;align-items:center;gap:10px;margin-top:12px}
-.btn{padding:12px 16px;border-radius:9px;font-weight:bold;color:white;background:var(--blue);margin-top:12px}
-.btn.gold{background:var(--gold);color:#15212a}
-.btn.green{background:var(--green)}
-.btn.red{background:var(--red)}
-.btn.gray{background:#465866}
-.btn.orange{background:var(--orange);color:#151515}
-.btn.small{padding:8px 11px;font-size:13px;margin:5px 2px}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.notice{padding:12px;border-radius:9px;margin:12px 0;background:#263b49;color:#d8e5ed;line-height:1.7}
-.notice.error{background:#492d32;color:#ffc1c1}
-.notice.success{background:#1d4636;color:#b9f1cf}
-.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel2);border-radius:12px}
-.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.stat-card{background:var(--panel2);border:1px solid var(--border);border-radius:13px;padding:17px;text-align:center}
-.stat-card .name{color:var(--muted);font-size:13px}
-.stat-card .value{font-size:27px;font-weight:bold;margin-top:12px;overflow-wrap:anywhere}
-.green-text{color:#75d69a}.red-text{color:#ff8585}.orange-text{color:#ffbd59}.gold-text{color:var(--gold)}.purple-text{color:#c29cff}
-.stat-wide{grid-column:span 2}
-.booking{background:var(--panel2);border:1px solid var(--border);border-right:4px solid var(--gold);padding:16px;border-radius:12px;margin:12px 0}
-.booking p{line-height:1.6;margin:7px 0;overflow-wrap:anywhere}
-.booking .received{color:var(--gold);font-weight:bold}
-.booking .appointment{color:#9ed8ff;font-weight:bold}
-.status{font-weight:bold}
-.status.pending{color:#ffbd59}.status.confirmed{color:#ff8585}.status.rejected{color:#75d69a}
-.day-title{padding:13px;background:#344653;color:var(--gold);border-radius:10px;text-align:center;margin:18px 0 10px}
-.details-day-label{display:block;text-align:center;color:var(--gold);font-size:15px;font-weight:bold;margin:4px 0 9px}.details-day-label .day-short{display:inline-grid;place-items:center;min-width:34px;height:34px;border-radius:50%;background:#344653;border:1px solid var(--gold);margin-left:7px}.details-booking{border-right-color:var(--green)}.details-booking .appointment{color:#9ed8ff}
-.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
-.manual-booking-form{background:var(--panel2);border:1px solid var(--border);border-radius:12px;padding:16px;margin-top:16px}
-.manual-booking-form h3{color:var(--gold);margin-top:0}
-.manual-tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#4b3d20;color:#ffdc83;font-size:12px;font-weight:bold;margin:5px 0}
+.page-head{margin:2px 0 16px}
+.page-head h1{font-size:21px;font-weight:900;line-height:1.3;letter-spacing:-.01em}
+.page-head p{color:var(--muted);font-size:11.5px;margin-top:3px}
+.sidebar{display:none}
  
-/* شبكة ساعات الحجز اليدوي */
-.manual-hours-area{margin-top:18px}
-.manual-hours-title{color:var(--gold);font-weight:bold;margin-bottom:12px}
-.manual-hours-legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0 16px}
-.manual-legend-item{display:flex;align-items:center;gap:7px;color:#d8e0e6;font-size:13px}
-.manual-legend-dot{width:13px;height:13px;border-radius:4px;display:inline-block}
-.manual-legend-dot.available{background:#24945b}
-.manual-legend-dot.pending{background:#d99036}
-.manual-legend-dot.booked{background:#c84b4b}
-.manual-hours-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.manual-hour{padding:12px 5px;border-radius:9px;color:white;font-size:13px;font-weight:bold;border:2px solid transparent;background:#24945b;transition:.15s}
-.manual-hour.available:hover{filter:brightness(1.2);transform:translateY(-1px)}
-.manual-hour.pending{background:#d99036;color:#171717;cursor:not-allowed}
-.manual-hour.booked{background:#c84b4b;cursor:not-allowed}
-.manual-hour.selected{background:#176b40;border-color:#fff;box-shadow:0 0 0 2px #24945b}
-.manual-hour:disabled{opacity:1}
-.manual-hours-help{color:var(--muted);font-size:12px;line-height:1.7;margin-top:12px}
-.item-card{background:var(--panel2);border:1px solid var(--border);padding:15px;border-radius:12px;margin:12px 0}
-.item-card h3{margin:0 0 10px;color:var(--gold)}
-.item-card p{color:#c4cdd4;line-height:1.6;overflow-wrap:anywhere}
-.tag{display:inline-block;padding:5px 9px;border-radius:20px;background:#344958;color:#d8e6ee;font-size:12px}
-.match-row{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;text-align:center;background:#182733;border-radius:10px;padding:13px;margin:10px 0}
-.match-score{color:var(--gold);font-size:20px;font-weight:bold}
-.muted{color:var(--muted)}
-hr{border:0;border-top:1px solid var(--border);margin:20px 0}
-@media(max-width:1050px){.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:760px){
-.sidebar{transform:translateX(105%);transition:.25s;width:270px;box-shadow:-10px 0 35px #0006}
-.sidebar.open{transform:translateX(0)}
-.main{margin-right:0;width:100%;padding:16px}
-.mobile-menu{display:block;background:var(--panel2);color:var(--gold)}
-.topbar h1{font-size:20px}
-}
-@media(max-width:480px){
-.grid{grid-template-columns:1fr}
-.stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.stat-card{padding:13px 7px}
-.stat-card .value{font-size:22px}
-.panel{padding:14px}
-.main{padding:12px}
+/* ---------- cards ---------- */
+.panel{background:linear-gradient(180deg,#0C1216,#080C10);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+.panel h2,.panel h3{margin:0 0 10px;font-size:14.5px;font-weight:800;line-height:1.4;color:#fff}
+.panel-subtitle{color:var(--muted);font-size:11.5px;line-height:1.85;margin-bottom:12px}
+.section-heading{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.section-heading h2,.section-heading h3{margin:0}
+.item-card{background:#0B1216;border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.item-card h3{margin:0;font-size:13.5px;font-weight:800;color:#fff}
+.item-card p{color:#CBD5CE;font-size:12px;line-height:1.8;margin:2px 0}
+.item-card:last-child{margin-bottom:0}
+.empty{padding:18px 14px;text-align:center;color:var(--muted);font-size:12px;background:#0B1216;border:1px dashed rgba(255,255,255,.14);border-radius:14px}
+ 
+/* ---------- forms ---------- */
+.field{min-width:0;margin-bottom:12px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:11.5px;font-weight:700;color:var(--muted);margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line2);background:#0B1216;color:#fff;font-size:13.5px;outline:none;color-scheme:dark;transition:.15s}
+input::placeholder,textarea::placeholder{color:#6C7A73}
+input:focus,select:focus,textarea:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(169,232,106,.16)}
+textarea{resize:vertical;min-height:76px;line-height:1.8}
+input[type="checkbox"]{appearance:none;width:18px;height:18px;padding:0;border:1.5px solid var(--line2);border-radius:6px;background:#0B1216;flex:0 0 auto;transition:.15s}
+input[type="checkbox"]:checked{background:var(--amber) url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M3.2 8.6l3.1 3.1L12.9 5' fill='none' stroke='%23170F02' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/></svg>") center/12px 12px no-repeat;border-color:var(--amber)}
+.check-line{display:flex;align-items:center;gap:10px;font-size:12.5px;color:#D6DFD9;margin:10px 0 2px}
+.grid{display:grid;grid-template-columns:1fr;gap:0}
+.grid .field{margin-bottom:12px}
+ 
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:12px 18px;border-radius:12px;font-size:13px;font-weight:800;background:var(--amber);color:#170F02;transition:.16s;line-height:1.3}
+.btn:active{transform:translateY(1px)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.gold{background:var(--amber);color:#170F02}
+.btn.green{background:rgba(169,232,106,.14);color:var(--lime);border:1px solid rgba(169,232,106,.45)}
+.btn.red{background:rgba(228,103,79,.12);color:#F09A86;border:1px solid rgba(228,103,79,.4)}
+.btn.gray{background:rgba(255,255,255,.05);color:#B9C4BD;border:1px solid var(--line2)}
+.btn.orange{background:rgba(255,194,75,.12);color:var(--amber);border:1px solid rgba(255,194,75,.38)}
+.btn.small{padding:8px 12px;font-size:11.5px;border-radius:10px;font-weight:700}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .btn{flex:1 1 auto}
+.section-heading .btn{margin:0}
+ 
+/* ---------- stats ---------- */
+.stats-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat-card{background:linear-gradient(180deg,#0C1216,#080C10);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;overflow:hidden}
+.stat-card::after{content:"";position:absolute;inset:auto 0 0 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,194,75,.4),transparent)}
+.stat-card .name{color:var(--muted);font-size:11px;font-weight:700;line-height:1.5}
+.stat-card .value{font-size:23px;font-weight:900;line-height:1.2;margin-top:8px;letter-spacing:-.02em;overflow-wrap:anywhere}
 .stat-wide{grid-column:1/-1}
-.manual-hours-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.manual-hour{padding:12px 3px;font-size:12px}
-}
+.panel .stat-card{background:#0B1216}
+.green-text{color:var(--lime)}.red-text{color:#F09A86}.orange-text{color:var(--amber)}.gold-text{color:var(--amber)}.purple-text{color:var(--violet)}
+ 
+/* ---------- notices / tags ---------- */
+.notice{padding:11px 13px;border-radius:12px;margin:10px 0;background:rgba(255,255,255,.05);border:1px solid var(--line2);color:#D8E5ED;font-size:12px;line-height:1.8}
+.notice.error{background:rgba(228,103,79,.1);border-color:rgba(228,103,79,.4);color:#F6B4A6}
+.notice.success{background:rgba(169,232,106,.1);border-color:rgba(169,232,106,.4);color:#D6F0B8}
+.tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid var(--line2);color:#CBD5CE;font-size:10.5px;font-weight:700;margin-top:6px}
+.manual-tag{display:inline-flex;align-items:center;padding:4px 10px;border-radius:999px;background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.38);color:var(--amber);font-size:10.5px;font-weight:800;margin:4px 0 6px}
+ 
+/* ---------- booking cards ---------- */
+.day-title{display:flex;align-items:center;gap:8px;font-size:11.5px;font-weight:800;color:var(--amber);letter-spacing:.01em;margin:16px 0 10px}
+.day-title::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px rgba(255,194,75,.9);flex:0 0 auto}
+.booking{background:#0B1216;border:1px solid var(--line);border-right:3px solid var(--amber);border-radius:16px;padding:14px;margin-bottom:10px}
+.booking p{font-size:12px;color:#CBD5CE;line-height:1.85;margin:2px 0;overflow-wrap:anywhere}
+.booking .received{font-size:10.5px;color:var(--dim);font-weight:700;margin-bottom:4px}
+.booking .appointment{color:#fff;font-weight:800;font-size:13px;margin:6px 0}
+.booking .status{display:inline-flex;align-items:center;padding:5px 11px;border-radius:999px;font-size:11px;font-weight:800;margin-top:8px}
+.status.pending{color:var(--amber);background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.36)}
+.status.confirmed{color:#F09A86;background:rgba(228,103,79,.1);border:1px solid rgba(228,103,79,.36)}
+.status.rejected{color:var(--lime);background:rgba(169,232,106,.1);border:1px solid rgba(169,232,106,.36)}
+.details-booking{border-right-color:var(--lime)}
+.details-day-label{display:flex;align-items:center;justify-content:center;gap:8px;color:#fff;font-size:13px;font-weight:800;margin:2px 0 10px}
+.details-day-label .day-short{display:inline-grid;place-items:center;min-width:32px;height:32px;border-radius:50%;background:rgba(255,194,75,.12);border:1px solid rgba(255,194,75,.42);color:var(--amber);font-size:12px;font-weight:900}
+ 
+/* ---------- matches ---------- */
+.match-row{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;background:#080D11;border:1px solid var(--line);border-radius:14px;padding:14px 10px;margin:8px 0}
+.match-row strong{font-size:12.5px;font-weight:800;color:#E9EEE9;line-height:1.4;overflow-wrap:anywhere}
+.match-score{color:var(--amber);font-size:16px;font-weight:900;letter-spacing:.02em;direction:ltr}
+ 
+/* ---------- manual booking (date + hours, from the approved design) ---------- */
+.manual-booking-form{background:#0B1216;border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0}
+.manual-booking-form h3{color:#fff;margin:0 0 4px}
+.manual-booking-form>.panel-subtitle{margin-bottom:12px}
+.manual-date-field label{font-size:11.5px;color:var(--muted);font-weight:700;margin-bottom:7px}
+.manual-date-field input{padding:13px 15px;border-radius:12px;border:1px solid var(--line2);background:#0B1216;font-size:14px}
+.manual-date-field input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(169,232,106,.16)}
+.manual-hours-area{margin-top:16px;background:#080D11;border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:14px 12px 13px}
+.manual-hours-title{color:#F2F5F1;font-size:12px;font-weight:800;margin-bottom:11px;line-height:1.6}
+.manual-hours-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.manual-hour{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:68px;padding:7px 3px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:#0E1418;color:#D6DFD9;font-size:12px;font-weight:400;line-height:1.25;transition:.14s}
+.manual-hour .h{font-weight:600;font-size:11px;white-space:nowrap;color:#A9B7AF}
+.manual-hour .pt{font-weight:600;font-size:9.5px;white-space:nowrap;color:#78857E;margin-top:1px;min-height:12px}
+.manual-hour .st{font-weight:800;font-size:11.5px;white-space:nowrap;color:#7F8C86;margin-top:2px}
+.manual-hour.available{background:rgba(169,232,106,.05);border-color:rgba(169,232,106,.4);color:#E4F5D3}
+.manual-hour.available .h{color:#A6BE9B}
+.manual-hour.available .st{color:var(--lime)}
+.manual-hour.pending{background:#171208;border-color:rgba(255,194,75,.32);color:#E3C48F;cursor:not-allowed}
+.manual-hour.pending .st{color:var(--amber)}
+.manual-hour.booked{background:#170D0C;border-color:rgba(228,103,79,.3);color:#C98D80;cursor:not-allowed}
+.manual-hour.booked .st{color:var(--red)}
+.manual-hour.selected{background:var(--lime);border-color:var(--lime);color:#08110A}
+.manual-hour.selected .h{color:#274012}
+.manual-hour.selected .pt{color:#3C5A22}
+.manual-hour.selected .st{color:#08110A}
+.manual-hour:disabled{opacity:1;cursor:not-allowed}
+.manual-hours-legend{display:flex;gap:13px;flex-wrap:wrap;margin:13px 0 0;padding-top:11px;border-top:1px solid rgba(255,255,255,.07)}
+.manual-legend-item{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:11px}
+.manual-legend-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:0 0 auto;background:var(--lime)}
+.manual-legend-dot.available{background:transparent;border:1.5px solid var(--lime)}
+.manual-legend-dot.pending{background:var(--amber)}
+.manual-legend-dot.booked{background:var(--red)}
+.manual-legend-dot.selected{background:var(--lime)}
+.manual-hours-help{color:#7C8A83;font-size:11px;line-height:1.75;margin:9px 0 0}
+ 
+/* repeat box inside manual form */
+.repeat-box{margin-top:16px;padding:14px;border:1px solid var(--line);border-radius:14px;background:#080D11}
+.repeat-box .check-line{margin-top:0}
+#whatsapp,input[type="url"]{direction:ltr;text-align:right}
+ 
+/* ---------- home hero ---------- */
+#page-home>.panel:first-child{background:linear-gradient(135deg,rgba(255,194,75,.12),rgba(255,194,75,0) 62%),linear-gradient(180deg,#0C1216,#080C10);border-color:rgba(255,194,75,.24)}
+#page-home>.panel:first-child h2{font-size:16px;font-weight:900}
+#page-home .stat-card .value{font-size:26px}
+ 
+ 
+/* ---------- next-day picker ---------- */
+.next-day-box{margin-top:11px;padding:11px 10px 10px;border:1px dashed rgba(169,232,106,.32);border-radius:14px;background:rgba(169,232,106,.045)}
+.next-day-title{font-size:10.5px;font-weight:700;color:#A6BE9B;line-height:1.7;margin-bottom:8px}
+.next-day-box .manual-hours-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+.page-head{margin:2px 0 16px}
+.page-head h1{font-size:21px;font-weight:900;line-height:1.3;letter-spacing:-.01em;margin:0}
+.page-head p{color:var(--muted);font-size:11.5px;margin:3px 0 0}
+ 
 </style>
 </head>
 <body>
@@ -134,32 +202,32 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
     <p>تسجيل دخول صاحب الملعب</p>
     <input id="email" type="email" placeholder="البريد الإلكتروني">
     <input id="password" type="password" placeholder="كلمة المرور">
-    <button class="btn gold" id="loginBtn" style="width:100%">تسجيل الدخول</button>
+    <button class="btn gold" id="loginBtn">تسجيل الدخول</button>
     <div id="loginMessage"></div>
   </div>
 </div>
  
 <div class="app hidden" id="app">
-  <aside class="sidebar" id="sidebar">
-    <div class="brand"><strong>EL CLASICO</strong><small>لوحة إدارة الملعب</small></div>
-    <div class="nav-title">الرئيسية</div>
-    <button class="nav-btn active" data-page="home"><span>⌂</span> الرئيسية</button>
-    <button class="nav-btn" data-page="bookings"><span>▣</span> الحجوزات</button>
-    <button class="nav-btn" data-page="bookingDetails"><span>▤</span> تفاصيل الحجوزات</button>
-    <button class="nav-btn" data-page="statistics"><span>▤</span> الإحصائيات</button>
-    <div class="nav-title">إدارة الموقع</div>
-    <button class="nav-btn" data-page="settings"><span>⚙</span> إعدادات الملعب</button>
-    <button class="nav-btn" data-page="sections"><span>▦</span> أقسام الموقع</button>
-    <button class="nav-btn" data-page="tournaments"><span>🏆</span> الدورات والبطولات</button>
-    <button class="nav-btn" data-page="matches"><span>⚽</span> جدول المباريات</button>
-    <div class="sidebar-bottom"><button class="nav-btn logout-btn" id="logoutBtn">⇦ تسجيل الخروج</button></div>
-  </aside>
- 
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">EC</div>
+      <div><strong>EL CLASICO</strong><small>لوحة إدارة الملعب</small></div>
+    </div>
+    <button class="icon-btn" id="logoutBtn">خروج</button>
+  </header>
+  <nav class="tabs" id="sidebar">
+    <button class="nav-btn active" data-page="home">الرئيسية</button>
+    <button class="nav-btn" data-page="bookings">الحجوزات</button>
+    <button class="nav-btn" data-page="bookingDetails">تفاصيل الحجوزات</button>
+    <button class="nav-btn" data-page="statistics">الإحصائيات</button>
+    <button class="nav-btn" data-page="settings">إعدادات الملعب</button>
+    <button class="nav-btn" data-page="sections">أقسام الموقع</button>
+    <button class="nav-btn" data-page="tournaments">الدورات والبطولات</button>
+    <button class="nav-btn" data-page="matches">جدول المباريات</button>
+    <button class="hidden" id="menuBtn" aria-hidden="true"></button>
+  </nav>
   <main class="main">
-    <header class="topbar">
-      <div><h1 id="pageTitle">الرئيسية</h1><p>مرحباً بك في مركز إدارة ملعب الكلاسيكو</p></div>
-      <button class="btn mobile-menu" id="menuBtn">☰ القائمة</button>
-    </header>
+    <div class="page-head"><h1 id="pageTitle">الرئيسية</h1><p>مركز إدارة ملعب الكلاسيكو</p></div>
  
     <section class="page active" id="page-home">
       <div class="panel">
@@ -172,7 +240,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
         <div class="stat-card"><div class="name">حجوزات مؤكدة</div><div class="value green-text" id="homeConfirmed">—</div></div>
         <div class="stat-card"><div class="name">كل الحجوزات</div><div class="value" id="homeTotal">—</div></div>
       </div>
-      <div class="panel" style="margin-top:20px">
+      <div class="panel">
         <div class="section-heading"><h3>آخر طلبات الحجز</h3><button class="btn small" onclick="navigate('bookings')">عرض الحجوزات</button></div>
         <div id="homeRecent"></div>
       </div>
@@ -190,7 +258,7 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
           <div class="grid">
             <div class="field"><label>اسم العميل</label><input id="manualCustomerName" type="text" maxlength="100" placeholder="اسم العميل"></div>
             <div class="field"><label>رقم الهاتف</label><input id="manualPhone" type="tel" maxlength="20" placeholder="رقم الهاتف"></div>
-            <div class="field"><label>تاريخ الحجز</label><input id="manualDate" type="date"></div>
+            <div class="field manual-date-field"><label>تاريخ الحجز</label><input id="manualDate" type="date"></div>
             <div class="field" style="display:none"><label>ساعة بداية الحجز</label><select id="manualStartHour"></select></div>
             <div class="field">
               <label>مدة الحجز</label>
@@ -204,30 +272,31 @@ hr{border:0;border-top:1px solid var(--border);margin:20px 0}
  
           <div class="manual-hours-area">
             <div class="manual-hours-title">اختر ساعة أو ساعات متتالية للحجز</div>
+            <div id="manualHoursGrid" class="manual-hours-grid">
+              <div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>
+            </div>
+            <div id="manualNextDayBox" class="next-day-box hidden">
+              <div class="next-day-title" id="manualNextDayTitle"></div>
+              <div id="manualNextDayGrid" class="manual-hours-grid"></div>
+            </div>
             <div class="manual-hours-legend">
               <span class="manual-legend-item"><i class="manual-legend-dot available"></i> متاح</span>
               <span class="manual-legend-item"><i class="manual-legend-dot pending"></i> تحت المراجعة</span>
               <span class="manual-legend-item"><i class="manual-legend-dot booked"></i> محجوز</span>
-            </div>
-            <div id="manualHoursGrid" class="manual-hours-grid">
-              <div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>
+              <span class="manual-legend-item"><i class="manual-legend-dot selected"></i> اختيارك</span>
             </div>
             <p class="manual-hours-help" id="manualHoursHelp">اختر التاريخ أولاً، ثم اضغط على ساعة متاحة. يمكنك اختيار حتى 3 ساعات متتالية.</p>
           </div>
  
-          <div class="field" style="margin-top:14px">
+          <div class="field">
             <label for="manualPaidAmount">المبلغ المدفوع (العربون) - جنيه</label>
             <input id="manualPaidAmount" type="number" min="0" step="0.01" value="0" placeholder="اكتب المبلغ الذي دفعه العميل">
             <small class="muted">يظهر في تفاصيل الحجز فقط ولا يُضاف إلى الإحصائيات أو الإيرادات.</small>
           </div>
  
-          <div class="repeat-box" style="margin-top:18px;padding:15px;border:1px solid var(--border);border-radius:12px;background:#182733">
-            <label class="check-line" style="margin-top:0"><input type="checkbox" id="manualRepeatEnabled"> تكرار الحجز أسبوعيًا خلال شهر محدد</label>
-            <p class="panel-subtitle">سيتم إنشاء حجز مؤكد في كل يوم من أيام الأسبوع المختار داخل الشهر المحدد.</p>
-            <div class="grid" style="margin-top:12px">
-              <div class="field"><label>يوم الأسبوع</label><select id="manualRepeatWeekday"><option value="0">الأحد</option><option value="1">الإثنين</option><option value="2">الثلاثاء</option><option value="3">الأربعاء</option><option value="4">الخميس</option><option value="5">الجمعة</option><option value="6">السبت</option></select></div>
-              <div class="field"><label>الشهر والسنة</label><input id="manualRepeatMonth" type="month"></div>
-            </div>
+          <div class="repeat-box">
+            <label class="check-line"><input type="checkbox" id="manualRepeatEnabled"> تكرار الحجز أسبوعيًا في نفس اليوم حتى نهاية الشهر</label>
+            <p class="panel-subtitle">سيتم إنشاء حجز مؤكد في نفس يوم الأسبوع من كل أسبوع داخل شهر التاريخ المختار، بدءًا من التاريخ المختار نفسه. إذا كان أي يوم من هذه الأيام محجوزًا في نفس الساعات لن يتم إنشاء أي حجز.</p>
           </div>
           <div class="actions"><button class="btn gold" id="addManualBooking">إضافة وتأكيد الحجز</button></div>
         </div>
@@ -345,6 +414,76 @@ let selectedManualHours=[];
 let manualHoursDate="";
 const $=id=>document.getElementById(id);
  
+/* فترات اليوم (نفس حساب صفحة الحجز) */
+var PT_LAT=30.0444,PT_LNG=31.2357,PT_TZ="Africa/Cairo";
+function ptD(a){return a*Math.PI/180;}
+function ptR(a){return a*180/Math.PI;}
+function ptSin(a){return Math.sin(ptD(a));}
+function ptCos(a){return Math.cos(ptD(a));}
+function ptTan(a){return Math.tan(ptD(a));}
+function ptAsin(x){return ptR(Math.asin(x));}
+function ptAcos(x){return ptR(Math.acos(x));}
+function ptAtan2(y,x){return ptR(Math.atan2(y,x));}
+function ptAcot(x){return ptR(Math.atan(1/x));}
+function ptFixAngle(a){a=a-360*Math.floor(a/360);return a<0?a+360:a;}
+function ptFixHour(a){a=a-24*Math.floor(a/24);return a<0?a+24:a;}
+function ptJulian(y,m,d){if(m<=2){y-=1;m+=12;}var A=Math.floor(y/100),B=2-A+Math.floor(A/4);return Math.floor(365.25*(y+4716))+Math.floor(30.6001*(m+1))+d+B-1524.5;}
+function ptSun(jd){var D=jd-2451545.0;var g=ptFixAngle(357.529+0.98560028*D);var q=ptFixAngle(280.459+0.98564736*D);var L=ptFixAngle(q+1.915*ptSin(g)+0.020*ptSin(2*g));var e=23.439-0.00000036*D;var RA=ptFixHour(ptAtan2(ptCos(e)*ptSin(L),ptCos(L))/15);return {decl:ptAsin(ptSin(e)*ptSin(L)),eqt:q/15-RA};}
+function ptNoon(jd){return ptFixHour(12-ptSun(jd).eqt);}
+function ptAngleTime(jd,angle,ccw){var decl=ptSun(jd).decl;var noon=ptNoon(jd);var c=(-ptSin(angle)-ptSin(decl)*ptSin(PT_LAT))/(ptCos(decl)*ptCos(PT_LAT));if(c>1)c=1;if(c<-1)c=-1;var T=(1/15)*ptAcos(c);return ccw?noon-T:noon+T;}
+function ptAsrTime(jd,factor){var decl=ptSun(jd).decl;var angle=-ptAcot(factor+ptTan(Math.abs(PT_LAT-decl)));return ptAngleTime(jd,angle,false);}
+function ptHoursToDate(y,m,d,hoursUtc){var base=Date.UTC(y,m-1,d);return new Date(base+hoursUtc*3600000);}
+function ptCompute(y,m,d){
+ var jd=ptJulian(y,m,d)-PT_LNG/(15*24);
+ var raw={fajr:ptAngleTime(jd,19.5,true),dhuhr:ptNoon(jd),asr:ptAsrTime(jd,1),maghrib:ptAngleTime(jd,0.833,false),isha:ptAngleTime(jd,17.5,false)};
+ for(var pass=0;pass<2;pass++){
+  var keys=["fajr","dhuhr","asr","maghrib","isha"];
+  for(var i=0;i<keys.length;i++){
+   var k=keys[i],j2=ptJulian(y,m,d)-PT_LNG/(15*24)+raw[k]/24;
+   if(k==="fajr")raw[k]=ptAngleTime(j2,19.5,true);
+   else if(k==="dhuhr")raw[k]=ptNoon(j2);
+   else if(k==="asr")raw[k]=ptAsrTime(j2,1);
+   else if(k==="maghrib")raw[k]=ptAngleTime(j2,0.833,false);
+   else raw[k]=ptAngleTime(j2,17.5,false);
+  }
+ }
+ var out={};
+ for(var key in raw)out[key]=ptHoursToDate(y,m,d,raw[key]-PT_LNG/15);
+ return out;
+}
+function ptLocalMinutes(date){
+ var parts=new Intl.DateTimeFormat("en-GB",{timeZone:PT_TZ,hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(date);
+ var h=0,mi=0;
+ for(var i=0;i<parts.length;i++){if(parts[i].type==="hour")h=Number(parts[i].value);if(parts[i].type==="minute")mi=Number(parts[i].value);}
+ return h*60+mi;
+}
+function ptLocalDateKey(date){
+ return new Intl.DateTimeFormat("en-CA",{timeZone:PT_TZ,year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
+}
+var ptCache={};
+function ptTimesFor(dateString){
+ if(ptCache[dateString])return ptCache[dateString];
+ var y=Number(dateString.slice(0,4)),m=Number(dateString.slice(5,7)),d=Number(dateString.slice(8,10));
+ var t=ptCompute(y,m,d),out={};
+ for(var k in t)out[k]=ptLocalMinutes(t[k]);
+ out.raw=t;
+ ptCache[dateString]=out;
+ return out;
+}
+var PT_NAMES={fajr:"الفجر",dhuhr:"الضهر",asr:"العصر",maghrib:"المغرب",isha:"العشاء"};
+function ptSlotAfter(minutes){return Math.floor(minutes/60)+1;}
+function ptTag(dateString,hour){
+ var t=ptTimesFor(dateString);
+ var fajrSlot=ptSlotAfter(t.fajr),dhuhrSlot=ptSlotAfter(t.dhuhr),asrSlot=ptSlotAfter(t.asr),maghribSlot=ptSlotAfter(t.maghrib),ishaSlot=ptSlotAfter(t.isha);
+ if(hour>=23||hour<fajrSlot)return "منتصف الليل";
+ if(hour===fajrSlot)return "بعد الفجر";
+ if(hour<dhuhrSlot)return "صباحًا";
+ if(hour<asrSlot)return "الضهر";
+ if(hour<maghribSlot)return "العصر";
+ if(hour<ishaSlot)return "المغرب";
+ return "العشاء";
+}
+ 
 function setupEgyptianHourSelects(){
   const formatSettingsHour=hour=>{
     if(hour===0)return "12:00 صباحًا";
@@ -369,8 +508,6 @@ function setupManualBookingHours(){
   $("manualDate").min=getEgyptDateKey();
 }
 setupManualBookingHours();
-const repeatMonth=$('manualRepeatMonth');
-if(repeatMonth)repeatMonth.value=getEgyptDateKey().slice(0,7);
  
 function msg(id,text,type="success"){
   const area=$(id);
@@ -457,6 +594,7 @@ $("logoutBtn").addEventListener("click",async()=>{await supabase.auth.signOut();
 async function startDashboard(){
   if(!$("detailsDate").value)$("detailsDate").value=getEgyptDateKey();
   await Promise.all([loadBookings(),loadStatistics()]);updateHomeStats();
+  startBookingsLive();
   const today=getEgyptDateKey();
   setInterval(async()=>{
     if(getEgyptDateKey()!==today){await loadBookings();await loadStatistics()}
@@ -576,28 +714,78 @@ function toggleManualHour(hour){
   $('manualBookingMessage').innerHTML='';renderManualHourGrid();
 }
  
+function manualHourCard(hour,state,selected,dateKey){
+  const label=formatHour(hour);
+  const matched=String(label).match(/(صباحًا|ظهرًا|مساءً)\s*$/);
+  const period=matched?matched[1]:"";
+  const tag=ptTag(dateKey,hour);
+  const word=state==='pending'?'تحت المراجعة':state==='booked'?'محجوز':'متاح';
+  const disabled=state!=='available';
+  return `<button type="button" class="manual-hour ${selected?'selected':state}" data-hour="${hour}" ${disabled?'disabled':''} title="${word}">`
+    +`<span class="h">${selected?'✓ ':''}${label}</span>`
+    +`<span class="pt">${(tag&&tag!==period)?tag:'&nbsp;'}</span>`
+    +`<span class="st">${selected?'اختيارك':word}</span>`
+    +`</button>`;
+}
 function renderManualHourGrid(){
   const dateKey=$('manualDate').value;
-  if(!dateKey){$('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';return;}
+  if(!dateKey){
+    $('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
+    $('manualNextDayGrid').innerHTML='';$('manualNextDayBox').classList.add('hidden');
+    return;
+  }
   const statuses=getManualHourStatuses(dateKey);
-  $('manualHoursGrid').innerHTML=Array.from({length:24},(_,hour)=>{
-    const state=statuses[hour],selected=selectedManualHours.includes(hour),disabled=state!=='available';
-    let title='متاح';if(state==='pending')title='تحت المراجعة';if(state==='booked')title='محجوز';
-    return `<button type="button" class="manual-hour ${selected?'selected':state}" data-hour="${hour}" ${disabled?'disabled':''} title="${title}">${formatHour(hour)}${selected?' ✓':''}</button>`;
-  }).join('');
-  $('manualHoursGrid').querySelectorAll('.manual-hour:not(:disabled)').forEach(button=>button.addEventListener('click',()=>toggleManualHour(Number(button.dataset.hour))));
-}
- 
-function getWeeklyDates(monthValue,weekday){
-  if(!/^\d{4}-\d{2}$/.test(monthValue||''))return [];
-  const [year,month]=monthValue.split('-').map(Number),daysInMonth=new Date(Date.UTC(year,month,0)).getUTCDate(),today=getEgyptDateKey(),dates=[];
-  for(let day=1;day<=daysInMonth;day++){
-    const date=new Date(Date.UTC(year,month-1,day));
-    if(date.getUTCDay()===Number(weekday)){
-      const key=dateKeyFromObject(date);if(key>=today)dates.push(key);
+  const start=selectedManualHours.length?selectedManualHours[0]:null;
+  const sameDay={},nextDayHours=[];
+  if(start!==null){
+    selectedManualHours.forEach((hour,index)=>{
+      const absolute=start+index;
+      if(absolute<24)sameDay[absolute]=true;else nextDayHours.push(hour);
+    });
+  }
+  $('manualHoursGrid').innerHTML=Array.from({length:24},(_,hour)=>manualHourCard(hour,statuses[hour],!!sameDay[hour],dateKey)).join('');
+  // الساعات التي تقع بعد منتصف الليل تُعرض في صندوق اليوم التالي
+  const nextKey=addDays(dateKey,1);
+  const nextStatuses=getManualHourStatuses(nextKey);
+  const cards=[];
+  nextDayHours.forEach(hour=>cards.push({hour,state:nextStatuses[hour],selected:true}));
+  if(start!==null&&selectedManualHours.length<3){
+    const candidate=start+selectedManualHours.length;
+    if(candidate>=24){
+      const hour=candidate%24;
+      if(!cards.some(card=>card.hour===hour))cards.push({hour,state:nextStatuses[hour],selected:false});
     }
   }
+  const box=$('manualNextDayBox');
+  if(cards.length){
+    $('manualNextDayTitle').textContent=`اختيار يمتد بعد منتصف الليل · ${formatDate(nextKey)}`;
+    $('manualNextDayGrid').innerHTML=cards.map(card=>manualHourCard(card.hour,card.state,card.selected,nextKey)).join('');
+    box.classList.remove('hidden');
+  }else{
+    $('manualNextDayGrid').innerHTML='';
+    box.classList.add('hidden');
+  }
+  document.querySelectorAll('#manualHoursGrid .manual-hour:not(:disabled),#manualNextDayGrid .manual-hour:not(:disabled)')
+    .forEach(button=>button.addEventListener('click',()=>toggleManualHour(Number(button.dataset.hour))));
+}
+function getRepeatDates(dateKey){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(dateKey||''))return [];
+  const year=Number(dateKey.slice(0,4)),month=Number(dateKey.slice(5,7)),startDay=Number(dateKey.slice(8,10));
+  const weekday=dateObject(dateKey).getUTCDay(),daysInMonth=new Date(Date.UTC(year,month,0)).getUTCDate(),dates=[];
+  for(let day=startDay;day<=daysInMonth;day++){
+    const date=new Date(Date.UTC(year,month-1,day));
+    if(date.getUTCDay()===weekday)dates.push(dateKeyFromObject(date));
+  }
   return dates;
+}
+function findRepeatConflict(dates,startHour,duration){
+  for(const date of dates){
+    for(let i=0;i<Number(duration);i++){
+      const absolute=Number(startHour)+i,checkDate=addDays(date,Math.floor(absolute/24)),hour=absolute%24;
+      if(getManualHourStatuses(checkDate)[hour]!=='available')return {date,checkDate,hour};
+    }
+  }
+  return null;
 }
  
 async function addManualBooking(){
@@ -613,14 +801,20 @@ async function addManualBooking(){
   if(start_hour===null||![1,2,3].includes(duration)){
     msg('manualBookingMessage','اختر ساعة واحدة أو ساعتين أو 3 ساعات متتالية من شبكة الساعات.','error');return;
   }
-  const dates=repeat?getWeeklyDates($('manualRepeatMonth').value,$('manualRepeatWeekday').value):[booking_date];
-  if(repeat&&!dates.length){msg('manualBookingMessage','لا توجد تواريخ مستقبلية صالحة لهذا اليوم في الشهر المختار.','error');return;}
+  const dates=repeat?getRepeatDates(booking_date):[booking_date];
+  if(repeat&&!dates.length){msg('manualBookingMessage','لا توجد تواريخ صالحة للتكرار في شهر التاريخ المختار.','error');return;}
   if(!repeat&& !isManualDurationAvailable(start_hour,duration,booking_date)){
     msg('manualBookingMessage','هذا الموعد أو مدة الحجز يتعارضان مع حجز آخر. اختر موعدًا أو مدة مختلفة.','error');await refreshManualHourGrid();return;
   }
   if(repeat){
-    const conflict=dates.find(date=>!isManualDurationAvailable(start_hour,duration,date));
-    if(conflict){msg('manualBookingMessage',`يوجد تعارض في موعد يوم ${formatDate(conflict)}. لم يتم إنشاء أي حجز.`,'error');return;}
+    const conflict=findRepeatConflict(dates,start_hour,duration);
+    if(conflict){
+      const when=conflict.checkDate!==conflict.date
+        ?`يوم ${formatDate(conflict.date)} الساعة ${formatHour(conflict.hour)} (وهي ${formatDate(conflict.checkDate)} بعد منتصف الليل)`
+        :`يوم ${formatDate(conflict.date)} الساعة ${formatHour(conflict.hour)}`;
+      msg('manualBookingMessage',`يوجد تعارض: ${when} محجوز بالفعل. لم يتم إنشاء أي حجز.`,'error');
+      return;
+    }
   }
   const button=$('addManualBooking');button.disabled=true;button.textContent='جاري إضافة الحجز...';
   let successCount=0,totalPrice=0;
@@ -637,7 +831,7 @@ async function addManualBooking(){
     selectedManualHours=[];manualHoursDate='';$('manualRepeatEnabled').checked=false;
     $('manualHoursGrid').innerHTML='<div class="empty" style="grid-column:1/-1">اختر تاريخ الحجز لعرض الساعات.</div>';
     $('manualHoursHelp').textContent='اختر التاريخ أولاً، ثم اضغط على ساعة متاحة. يمكنك اختيار حتى 3 ساعات متتالية.';
-    msg('manualBookingMessage',repeat?`تم تأكيد ${successCount} حجوزات أسبوعية بنجاح.`:`تم تأكيد الحجز بنجاح. السعر: ${totalPrice} جنيه.`,'success');
+    msg('manualBookingMessage',repeat?`تم تأكيد ${successCount} ${successCount===1?'حجز':'حجوزات'} بالتكرار الأسبوعي بنجاح.`:`تم تأكيد الحجز بنجاح. السعر: ${totalPrice} جنيه.`,'success');
     await loadBookings();await loadStatistics();
   }catch(error){
     const detail=error?.message||'حدث خطأ أثناء إضافة الحجز.';
@@ -646,10 +840,11 @@ async function addManualBooking(){
   }finally{button.disabled=false;button.textContent='إضافة وتأكيد الحجز';}
 }
  
-async function loadBookings(){
-  $("bookingsArea").textContent="جاري تحميل الحجوزات...";
+async function loadBookings(options={}){
+  const quiet=!!(options&&options.quiet);
+  if(!quiet)$("bookingsArea").textContent="جاري تحميل الحجوزات...";
   const {data,error}=await supabase.from("bookings").select("*").order("created_at",{ascending:true});
-  if(error){$("bookingsArea").textContent="تعذر تحميل الحجوزات.";return}
+  if(error){if(!quiet)$("bookingsArea").textContent="تعذر تحميل الحجوزات.";return}
   allBookings=data||[];
   if(!selectedDay)selectedDay=getEgyptDateKey();
   renderDayOptions();
@@ -671,7 +866,7 @@ function renderDayOptions(){
   $("daySelect").innerHTML=sorted.map(day=>`<option value="${day}" ${day===selectedDay?"selected":""}>${escapeHTML(formatDate(day))}${day===today?" - اليوم الحالي":""}</option>`).join("");
 }
 function renderBookings(){
-  const rows=allBookings.filter(b=>b.created_at&&getEgyptDateKey(new Date(b.created_at))===selectedDay).sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+  const rows=allBookings.filter(b=>b.created_at&&getEgyptDateKey(new Date(b.created_at))===selectedDay).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
   let html=`<div class="day-title">طلبات يوم ${escapeHTML(formatDate(selectedDay))}</div>`;
   if(!rows.length){$("bookingsArea").innerHTML=html+'<div class="empty">لا توجد طلبات في هذا اليوم.</div>';return}
   html+=rows.map(b=>{
@@ -999,6 +1194,43 @@ window.deleteMatch=async function(id){
   const {error}=await supabase.from("tournament_matches").delete().eq("id",id);
   if(error)return alert("تعذر حذف المباراة.");await loadMatches();
 };
+ 
+ 
+/* التحديث التلقائي للحجوزات */
+let bookingsLiveChannel=null,bookingsLiveReady=false,bookingsPollTimer=null,bookingsRefreshTimer=null;
+function scheduleBookingsRefresh(){
+  if(bookingsRefreshTimer)return;
+  bookingsRefreshTimer=setTimeout(async()=>{
+    bookingsRefreshTimer=null;
+    try{await loadBookings({quiet:true});await loadStatistics()}catch(error){}
+  },700);
+}
+function startBookingsPolling(){
+  if(bookingsPollTimer)return;
+  bookingsPollTimer=setInterval(async()=>{
+    if(document.hidden)return;
+    try{await loadBookings({quiet:true});await loadStatistics()}catch(error){}
+  },15000);
+}
+function startBookingsLive(){
+  if(bookingsLiveChannel)return;
+  try{
+    bookingsLiveChannel=supabase.channel('admin-bookings-live')
+      .on('postgres_changes',{event:'*',schema:'public',table:'bookings'},()=>scheduleBookingsRefresh())
+      .subscribe(status=>{
+        if(status==='SUBSCRIBED'){
+          bookingsLiveReady=true;
+          if(bookingsPollTimer){clearInterval(bookingsPollTimer);bookingsPollTimer=null;}
+        }else if(status==='CHANNEL_ERROR'||status==='TIMED_OUT'||status==='CLOSED'){
+          startBookingsPolling();
+        }
+      });
+  }catch(error){
+    startBookingsPolling();
+  }
+  setTimeout(()=>{if(!bookingsLiveReady)startBookingsPolling()},8000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)scheduleBookingsRefresh()});
  
 /* استعادة الجلسة */
 const {data:sessionData}=await supabase.auth.getSession();
